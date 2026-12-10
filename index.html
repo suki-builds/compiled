@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compiled · your year in Claude Code</title>
+<style>
+  @font-face{font-family:'JetBrains Mono';src:url(fonts/JetBrainsMono-VariableFont_wght.ttf) format('truetype');font-weight:100 800}
+  @font-face{font-family:'JBM';src:url(fonts/JetBrainsMono-VariableFont_wght.ttf) format('truetype');font-weight:100 800}
+  :root{--ink:#0E0E0E;--cream:#EDE6D6;--o:#FF6B2C;--b:#3082F6;--g:#0DC992;--y:#FFD23F;--p:#EEA4FF;--m:#FF3EC8;--dim:#383530;--raised:#191815;--mute:#A39E92;--mono:'JetBrains Mono',Consolas,monospace}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#050505;overflow:hidden;font-family:var(--mono);color:var(--cream)}
+  .stage{position:fixed;inset:0;display:grid;place-items:center}
+  .card{position:absolute;left:50%;top:calc(50% - 22px);width:1080px;height:1920px;transform-origin:center;overflow:hidden;border-radius:28px;background:var(--ink);box-shadow:0 40px 120px rgba(0,0,0,.7)}
+  .slide{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .35s;background:var(--ink);color:var(--cream)}
+  .slide.on{opacity:1;pointer-events:auto}
+  /* reveal cards (10, 11): cream ground, ink type, darker accents (brief 5) */
+  .slide.reveal{--ink:#EDE6D6;--cream:#0E0E0E;--o:#B74000;--b:#0362D3;--g:#047654;--y:#7C6301;--p:#904BA0;--dim:#C1BDB4;--raised:#D9D2C2;--mute:#676359}
+  .slide.reveal .stk svg{filter:drop-shadow(0 0 1.2px rgba(14,14,14,.65))}
+  .tap{position:absolute;top:0;bottom:0;z-index:20;cursor:pointer}.tap.l{left:0;width:35%}.tap.r{right:0;width:65%}
+  .gutter{position:absolute;left:150px;top:0;width:3px;height:1848px;background:var(--cream)}
+  .tabbar{display:flex;height:120px;border-bottom:3px solid var(--cream);flex:none}
+  .tabbar .num{width:150px;display:grid;place-items:center;font-size:30px;font-weight:800;color:var(--o)}
+  .tabbar .tab{display:flex;align-items:center;gap:18px;padding:0 40px;background:var(--cream);color:var(--ink);font-size:30px;font-weight:600}
+  .tabbar .tab i{width:16px;height:16px;border-radius:50%}
+  .tabbar .prog{margin-left:auto;display:flex;align-items:center;padding-right:48px;font-size:28px;letter-spacing:.04em}
+  .tabbar .prog span{color:var(--mute)}
+  .body{padding:40px 0;flex:none;position:relative;overflow:hidden}
+  .row{display:flex;align-items:center;height:40px}
+  .row .ln{width:150px;flex:none;padding-right:20px;text-align:right;font-size:28px;color:var(--mute)}
+  .row .ln.hot{color:var(--cream)}
+  .row .bars{display:flex;align-items:center;gap:10px;padding-left:40px}
+  .pill{height:24px;border-radius:12px;flex:none}
+  .row .lab{font-size:28px;padding-left:16px;white-space:nowrap}.row .lab em{font-style:normal;color:var(--mute)}
+  .row .code{padding-left:40px;font-size:30px;white-space:pre;color:var(--cream)}
+  .stat{flex:1;display:flex;flex-direction:column;justify-content:flex-start;border-top:3px solid var(--cream);padding:56px 48px 64px 190px}
+  .stat .big{font-size:250px;font-weight:800;line-height:240px;letter-spacing:-.06em}
+  .stat .big.word{font-size:132px;line-height:136px;letter-spacing:-.045em}
+  .stat .head{font-size:60px;font-weight:700;line-height:72px;letter-spacing:-.02em;padding-top:28px;max-width:842px}
+  .stat .warn{font-size:32px;line-height:42px;padding-top:32px;color:var(--y);font-weight:600}
+  .stat .codeln{font-size:32px;line-height:42px;padding-top:32px;white-space:pre;color:var(--mute)}
+  .stat .warn+.codeln{padding-top:8px}
+  .stat .blurb{font-size:32px;line-height:44px;padding-top:24px;max-width:842px;color:var(--mute);text-wrap:pretty}
+  .status{height:72px;flex:none;background:var(--ink);border-top:3px solid var(--cream);display:flex;align-items:center;justify-content:space-between;padding:0 40px;font-size:28px}
+  .status .sig{color:var(--b);font-weight:400}.status .r{color:var(--cream);font-weight:600}
+  .k{color:var(--o)}.f{color:var(--b)}.s{color:var(--g)}.n{color:var(--y)}.c{color:var(--mute)}.t{color:var(--p)}
+  .cal{display:flex;gap:6px;padding-left:40px}.cal i{width:20px;height:20px;border-radius:4px;background:var(--raised)}
+  .heat{display:flex;gap:6px;padding-left:40px}.heat i{width:30px;height:56px;border-radius:5px;background:var(--raised)}
+  .axis{display:flex;padding-left:40px;font-size:28px;color:var(--mute)}.axis span{width:36px;white-space:nowrap}
+  .commit{display:flex;align-items:center;height:56px}
+  .commit .ln{width:150px;flex:none;padding-right:20px;text-align:right;font-size:28px;color:var(--mute)}
+  .commit .ln.hot{color:var(--cream)}
+  .commit .msg{display:flex;align-items:center;gap:18px;padding-left:32px;font-size:26px;white-space:nowrap}
+  .commit .dot{width:20px;height:20px;border-radius:50%;border:4px solid var(--ink);flex:none;position:relative;z-index:1}
+  .commit .h{color:var(--mute)}.commit .pre{font-weight:700}
+  .head-tag{background:var(--y);color:var(--ink);font-weight:700;padding:2px 10px;border-radius:6px}
+  .graph{position:absolute;left:191px;top:68px;width:2px;background:var(--dim)}
+  .stk{position:absolute;z-index:10;pointer-events:none;transform:scale(.6);opacity:0;transition:transform .5s cubic-bezier(.2,1.6,.4,1),opacity .2s}
+  .slide.on .stk{opacity:1;transform:scale(1);transition-delay:.45s}
+  .stk svg{display:block;overflow:visible}
+  .story{position:absolute;top:-1px;left:0;right:0;height:10px;display:flex;gap:4px;z-index:30;padding:0 4px}
+  .story i{flex:1;background:rgba(237,230,214,.18)}.story i b{display:block;height:100%;width:0;background:#EDE6D6}
+  .story i.done b{width:100%}.story i.now b{width:100%}
+  .slide.on .pill{animation:grow .7s cubic-bezier(.2,.9,.2,1) both;transform-origin:left}
+  .slide.on .row,.slide.on .commit{animation:fade .5s both}
+  @keyframes grow{from{transform:scaleX(0)}}
+  @keyframes fade{from{opacity:0;transform:translateX(-12px)}}
+  .hint{position:fixed;bottom:14px;left:0;right:0;text-align:center;font-size:13px;letter-spacing:.02em;color:#8A857A;transition:opacity .6s}
+  body.all{overflow:auto} body.all .stage{position:static;display:flex;flex-wrap:wrap;gap:24px;padding:24px;justify-content:center} body.all .card{display:none}
+  .mini{width:270px;height:480px;overflow:hidden;border-radius:12px;flex:none}
+  body.all .mini .card{display:block;position:relative;left:0;top:0;transform:scale(.25);transform-origin:0 0;border-radius:0}
+  .mini .slide{opacity:1}.mini .stk{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.pill,.row,.commit,.stk{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="stage" id="stage"><div class="card" id="card"><div class="story" id="story"></div><div class="tap l" onclick="go(-1)"></div><div class="tap r" onclick="go(1)"></div></div></div>
+<p class="hint" id="hint">tap → · ← → keys · add #all to the address to see every card</p>
+<script src="js/stickers.js"></script>
+<script>
+/* ---------- data: Suki's year (local UK time; all totals are minimums) ---------- */
+const HOURS=[45,23,12,7,0,0,0,0,6,40,79,94,43,68,57,73,59,21,11,4,7,28,52,36];
+const WEEKDAYS=[['Mon',218],['Tue',110],['Wed',133],['Thu',83],['Fri',95],['Sat',30],['Sun',96]];
+const PER_DAY={'2026-04-19':11,'2026-04-27':5,'2026-05-01':3,'2026-05-11':3,'2026-05-16':4,'2026-05-18':1,'2026-06-19':3,'2026-07-14':4,'2026-08-04':17,'2026-08-05':5,'2026-08-06':6,'2026-08-07':7,'2026-08-08':6,'2026-08-10':17,'2026-08-15':17,'2026-08-16':7,'2026-08-17':14,'2026-08-18':16,'2026-08-19':1,'2026-08-21':4,'2026-08-22':3,'2026-08-23':45,'2026-08-24':17,'2026-08-25':9,'2026-08-26':1,'2026-08-28':11,'2026-08-31':51,'2026-09-01':17,'2026-09-02':23,'2026-09-03':15,'2026-09-04':30,'2026-09-06':23,'2026-09-07':50,'2026-09-08':7,'2026-09-09':1,'2026-09-13':3,'2026-09-14':2,'2026-09-16':30,'2026-09-17':7,'2026-10-13':5,'2026-10-14':6,'2026-10-15':5,'2026-10-16':6,'2026-10-20':2,'2026-10-21':5,'2026-10-22':11,'2026-10-23':4,'2026-10-26':10,'2026-10-27':23,'2026-10-28':43,'2026-11-02':2,'2026-11-03':1,'2026-11-04':2,'2026-11-06':17,'2026-11-08':2,'2026-11-09':9,'2026-11-11':4,'2026-11-12':7,'2026-11-13':5,'2026-11-18':8,'2026-11-19':6,'2026-11-23':7,'2026-11-25':4,'2026-11-26':7,'2026-11-29':5,'2026-11-30':30,'2026-12-01':7,'2026-12-04':5,'2026-12-08':2,'2026-12-10':19};
+const WEEK_HOUR=[[11,0,0,0,0,0,0,0,1,18,27,23,9,26,14,21,10,4,0,2,0,7,23,22],[7,10,5,0,0,0,0,0,0,2,3,6,2,18,7,5,6,0,5,0,2,13,12,7],[13,6,0,0,0,0,0,0,1,9,5,11,9,17,13,25,13,4,0,0,0,3,4,0],[0,0,0,0,0,0,0,0,0,0,17,8,0,4,6,11,14,5,6,0,3,3,5,1],[7,7,1,0,0,0,0,0,3,10,12,18,14,1,3,1,15,3,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,11,6,1,0,0,1,5,0,2,1,2,0,1],[7,0,6,7,0,0,0,0,1,1,15,17,3,1,14,10,0,0,0,0,1,0,8,5]];
+const DAYS=new Set(['2026-04-19', '2026-04-27', '2026-05-01', '2026-05-11', '2026-05-16', '2026-05-18', '2026-06-19', '2026-07-14', '2026-08-04', '2026-08-05', '2026-08-06', '2026-08-07', '2026-08-08', '2026-08-10', '2026-08-15', '2026-08-16', '2026-08-17', '2026-08-18', '2026-08-19', '2026-08-21', '2026-08-22', '2026-08-23', '2026-08-24', '2026-08-25', '2026-08-26', '2026-08-28', '2026-08-31', '2026-09-01', '2026-09-02', '2026-09-03', '2026-09-04', '2026-09-06', '2026-09-07', '2026-09-08', '2026-09-09', '2026-09-13', '2026-09-14', '2026-09-16', '2026-09-17', '2026-10-13', '2026-10-14', '2026-10-15', '2026-10-16', '2026-10-19', '2026-10-20', '2026-10-21', '2026-10-22', '2026-10-23', '2026-10-26', '2026-10-27', '2026-10-28', '2026-11-02', '2026-11-03', '2026-11-04', '2026-11-06', '2026-11-08', '2026-11-09', '2026-11-11', '2026-11-12', '2026-11-13', '2026-11-14', '2026-11-16', '2026-11-17', '2026-11-18', '2026-11-19', '2026-11-23', '2026-11-25', '2026-11-26', '2026-11-29', '2026-11-30', '2026-12-01', '2026-12-04', '2026-12-08', '2026-12-09', '2026-12-10']);
+
+const C={o:'#FF6B2C',b:'#3082F6',g:'#0DC992',y:'#FFD23F',p:'#EEA4FF',dim:'#383530'};
+const HEAT=['#191815','#59220C','#97390E','#D25116','#FF7C49'];          // brief 5: solid orange ramp
+const DARK={'#FF6B2C':'#B74000','#3082F6':'#0362D3','#0DC992':'#047654','#FFD23F':'#7C6301','#EEA4FF':'#904BA0','#383530':'#C1BDB4'};
+
+/* ---------- builders ---------- */
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const pills=(w,col,split)=>{ if(w<=0) return ''; const sp=(split&&w>120)?split:[1];
+  return sp.map((f,i)=>`<div class="pill" style="width:${Math.max(14,Math.round(w*f)-(sp.length>1?10:0))}px;background:${col};animation-delay:${.15+i*.08}s"></div>`).join(''); };
+const SPLITS=[[.22,.48,.30],[.15,.35,.20,.30],[.40,.25,.35],[.30,.18,.52]];
+// one accent per card (brief 4): the interesting part in orange, the rest grey
+function barRows(data,{max,scale=820,hot=()=>true,lnFmt=k=>k}){
+  return data.map(([k,v],i)=>{const h=hot(i,k,v);
+    return `<div class="row" style="animation-delay:${i*.03}s"><span class="ln ${h?'hot':''}">${lnFmt(k,i)}</span><div class="bars">${pills(Math.round(v/max*scale),h?C.o:C.dim,SPLITS[i%4])}</div></div>`;}).join(''); }
+// categories (brief 4): colour = category; at most four, rest grey
+function ranked(items,max,scale=520,fmt=v=>v.toLocaleString('en')){
+  return items.map(([name,v,c],i)=>`<div class="row" style="height:64px;animation-delay:${i*.04}s"><span class="ln hot">${String(i+1).padStart(2,'0')}</span><div class="bars">${pills(Math.round(v/max*scale),C[c]||C.dim,i===0?[.12,.55,.33]:null)}<span class="lab">${esc(name)} <em>${fmt(v)}</em></span></div></div>`).join(''); }
+function codeLines(lines,h=56){ return lines.map((l,i)=>`<div class="row" style="height:${h}px;animation-delay:${i*.04}s"><span class="ln ${l?'hot':''}">${String(i+1).padStart(2,'0')}</span><span class="code">${l}</span></div>`).join(''); }
+function weekLines(){ const k=(842-60)/159, day=24*3600e3; let out=`<div class="row"><span class="ln"></span><span class="code" style="font-size:28px;color:var(--mute)">// Apr–Jul: 34 prompts</span></div>`;
+  let t=Date.UTC(2026,7,3); for(let w=0;w<19;w++,t+=7*day){ let p='',hot=false;
+    for(let i=0;i<7;i++){ const dt=new Date(t+i*day), v=PER_DAY[dt.toISOString().slice(0,10)]||0; if(!v) continue; const aug=dt.getUTCMonth()===7; hot=hot||aug;
+      p+=`<div class="pill" style="width:${Math.max(14,Math.round(v*k))}px;background:${aug?C.o:C.dim};animation-delay:${.1+i*.05}s"></div>`; }
+    out+=`<div class="row" style="animation-delay:${w*.03}s"><span class="ln ${hot?'hot':''}">${new Date(t).toUTCString().slice(5,11)}</span><div class="bars">${p}</div></div>`; }
+  return out; }
+function heatmap(){ const names=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'], lvl=v=>v===0?0:v<=3?1:v<=8?2:v<=15?3:4;
+  return names.map((n,r)=>`<div class="row" style="height:72px;animation-delay:${r*.05}s"><span class="ln ${n==='Mon'?'hot':''}">${n}</span><div class="heat">${WEEK_HOUR[r].map(v=>`<i style="background:${HEAT[lvl(v)]}"></i>`).join('')}</div></div>`).join('')
+   +`<div class="row"><span class="ln"></span><div class="axis">${Array.from({length:24},(_,h)=>`<span>${[0,6,12,18].includes(h)?String(h).padStart(2,'0'):''}</span>`).join('')}</div></div>`; }
+function calendar(){ const ms=[['Apr',4,30],['May',5,31],['Jun',6,30],['Jul',7,31],['Aug',8,31],['Sep',9,30],['Oct',10,31],['Nov',11,30],['Dec',12,10]];
+  const streak=new Set(['2026-08-21','2026-08-22','2026-08-23','2026-08-24','2026-08-25','2026-08-26']);
+  return ms.map(([m,n,len],i)=>{ let cells='',act=0; for(let d=1;d<=31;d++){ const key=`2026-${String(n).padStart(2,'0')}-${String(d).padStart(2,'0')}`, on=DAYS.has(key); if(on)act++;
+      cells+=`<i style="${d>len?'opacity:0;':''}${on?`background:${streak.has(key)?C.o:C.dim}`:''}"></i>`; }
+    return `<div class="row" style="height:64px;animation-delay:${i*.05}s"><span class="ln ${act?'hot':''}">${m}</span><div class="cal">${cells}</div></div>`;}).join(''); }
+function commits(list){ return `<div class="graph" style="height:${(list.length-1)*56}px"></div>`+list.map(([d,h,c,p,m],i)=>{const head=p==='HEAD';
+  return `<div class="commit" style="animation-delay:${i*.04}s"><span class="ln ${head?'hot':''}">${d}</span><div class="msg"><i class="dot" style="background:${C[c]}"></i><span class="h">${h}</span>${head?'<span class="head-tag">HEAD →</span>':`<span class="pre" style="color:${C[c]}">${p}</span>`}<span>${esc(m)}</span></div></div>`;}).join(''); }
+
+/* ---------- stickers (js/stickers.js): drawn in a 300 box centred at 150, shown at 1.4x ---------- */
+const STK=(svgInner,x,y,scale=1.4)=>`<div class="stk" style="left:${x}px;top:${y}px"><svg width="${300*scale}" height="${300*scale}" viewBox="0 0 300 300">${svgInner}</svg></div>`;
+const S={
+  compiled:()=>ring({x:150,y:150,r:86,fill:PAL.lilac,text:'COMPILED · 2026',mark:PAL.orange,weight:780,glossOpts:{shift:.05}}).svg,
+  streak:  ()=>oval({x:150,y:150,w:168,fill:PAL.green,lines:['6-DAY','STREAK'],tilt:-9,weight:800,capRatio:.1514,glossOpts:{shift:.12,strength:.8}}).svg,
+  late:    ()=>ring({x:150,y:150,r:86,fill:PAL.blue,text:'LAST SEEN 03:36',mark:PAL.yellow,weight:800,glossOpts:{shift:0}}).svg,
+  thinking:()=>ring({x:150,y:150,r:86,fill:PAL.magenta,text:'STILL THINKING',mark:PAL.yellow,weight:780,glossOpts:{shift:.14}}).svg,
+  bash:    ()=>strips({x:150,y:150,fill:PAL.yellow,lines:['>_ BASH','GIT ×384','RM ×84'],offsets:[0,2,1],cap:22,tilt:-6}),
+  chat:    ()=>strips({x:150,y:150,fill:PAL.green,lines:['PRICING-PAGE','V2','V47-FINAL','V230'],offsets:[0,3,1,4],cap:20,tilt:5}),
+  baby:    ()=>cutout({x:72,y:96,cap:30,lines:['BABY','VIBE','CODER?'],tilt:4,id:'cut-baby',track:-.04}).svg,
+  esc:     ()=>oval({x:150,y:150,w:168,fill:PAL.orange,lines:['ESC','×22'],tilt:-12,weight:800,capRatio:.206,glossOpts:{shift:.1,strength:.8}}).svg,
+  thx:     ()=>oval({x:150,y:150,w:168,fill:PAL.lilac,lines:['THX','×0'],tilt:10,weight:800,capRatio:.2253,glossOpts:{shift:.16,strength:.8}}).svg,
+  star:    ()=>starburst({x:150,y:150,R:46,fill:PAL.yellow,rot:8,gloss:{shift:.08}}),
+  sparkle: ()=>sparkle({x:150,y:150,b:60,fill:PAL.green,rot:6,gloss:{shift:.1}}),
+  flower:  ()=>flower({x:150,y:150,R:60,accent:PAL.orange,rot:4}),
+  burst:   ()=>lineBurst({x:150,y:150,R:52,rot:3}),
+  donut:   ()=>donut({x:150,y:150,R:84,fill:PAL.orange,text:'WEEK AFTER WEEK · ',rot:-20,shift:.06}),
+  tag:     ()=>tag({x:150,y:150,fill:PAL.lilac,lines:['MONDAYS','ONLY'],cap:24,tilt:-6,dot:PAL.magenta,shift:.1}),
+};
+
+function frame(i,n,{file,dot,div=55,reveal=false,body,big,bigWord,head,blurb,warn,code,right,stickers=''}){
+  const divY=Math.round(1920*div/100), bodyH=divY-123;
+  let b=body; if(reveal) for(const [k,v] of Object.entries(DARK)) b=b.split(k).join(v);
+  return `<section class="slide${reveal?' reveal':''}"><div class="gutter"></div>
+  <div class="tabbar"><div class="num">${String(i).padStart(2,'0')}</div><div class="tab"><i style="background:${dot}"></i>${file}</div><div class="prog">${String(i).padStart(2,'0')}<span>/${n}</span></div></div>
+  <div class="body" style="height:${bodyH}px">${b}</div>
+  <div class="stat">${big?`<div class="big ${bigWord?'word':''}">${big}</div>`:''}<div class="head">${head}</div>${blurb?`<div class="blurb">${blurb}</div>`:''}${warn?`<div class="warn">⚠ ${warn}</div>`:''}${code?`<div class="codeln">${code}</div>`:''}</div>
+  <div class="status"><span class="sig">● compiled · sukipark.com/compiled</span><span class="r">${right}</span></div>${stickers}</section>`; }
+
+/* ---------- the 12 cards (brief 6) ---------- */
+const SLIDES=[
+ {file:'README.md',dot:C.y,body:codeLines(['<span class="c"># 2026, compiled</span>','','<span class="k">import</span> { <span class="f">year</span> } <span class="k">from</span> <span class="s">"~/.claude"</span>;','',
+   '<span class="k">const</span> <span class="f">you</span> = <span class="k">await</span> <span class="f">year</span>.<span class="f">review</span>({','  from: <span class="s">"19 Apr"</span>,','  to:   <span class="s">"10 Dec"</span>,','});','','<span class="c">// tap → to run</span>']),
+  big:'2026',head:'your year in Claude Code, compiled.',code:'// 765 prompts. One very patient model.',right:'Ln 01, Col 01',stickers:STK(S.compiled(),547,428,2.09)},
+ {file:'streaks.ts',dot:C.g,body:calendar(),big:'75',head:'days you showed up. August: 19 of them.',code:'// best run: 6 days. June off. Healthy.',right:'first: 19 Apr',stickers:STK(S.streak(),433,845,2.45)},
+ {file:'weeks.ts',dot:C.o,body:weekLines(),big:'Aug',bigWord:true,head:'your peak month. 254 prompts.',code:'// 31 Aug, bank holiday Monday: 51 prompts',right:'Aug + Sep = 60%',stickers:STK(S.donut(),515,375,2.14)},
+ {file:'when_you_worked.ts',dot:C.y,div:65,body:barRows(HOURS.map((v,h)=>[h,v]),{max:Math.max(...HOURS),scale:842,hot:h=>h>=9&&h<18,lnFmt:k=>String(k).padStart(2,'0')}),
+  big:'70%',head:'of your prompts landed<br>between 9am and 6pm.',code:'const peak = "11:00"; // owl: 03:36',right:'Ln 03, Col 36',stickers:STK(S.late(),552,52,1.95)},
+ {file:'prompts.ts',dot:C.o,body:heatmap(),big:'765',head:'prompts. Mondays did the heavy lifting.',code:'// Saturdays: 30. Claude gets a weekend.',right:'Mon ×218',stickers:STK(S.tag(),593,985,1.6)},
+ {file:'top_tools.sh',dot:C.o,div:65,body:ranked([['Bash',2163,'o'],['Edit',669,'g'],['Read',508,'g'],['WebSearch',369,'b'],['Write',297,'g'],['javascript',285,'p'],['WebFetch',235,'b'],['navigate',212,'p'],['computer',212,'p'],['browser_batch',163,'p'],['update_plan',149,'dim'],['Grep',140,'g']],2163,480),
+  big:'6,723',head:'tool calls. Bash ran a third.',code:'<span class="k">shell</span> · <span class="s">files</span> · <span class="f">web</span> · <span class="t">browser</span>',right:'$ git ×384',stickers:STK(S.bash(),507,524,2.12)},
+ {file:'models.json',dot:C.b,body:ranked([['claude-sonnet-5',2955,'o'],['claude-opus-5-5',1679,'b'],['claude-opus-5',504,'b'],['claude-sonnet-5-5',128,'o'],['claude-opus-4-7',100,'b'],['claude-fable-5-2',78,'p'],['claude-haiku-5-5',39,'g'],['claude-opus-4-8',31,'b'],['claude-sonnet-4-6',28,'o']],2955,440),
+  big:'Sonnet 5',bigWord:true,head:'answered you most. 9 models in all.',code:'// loyal, but not exclusive.',right:'5,548 replies',stickers:STK(S.thinking(),525,255,2.09)},
+ {file:'on_repeat.mp3',dot:C.p,body:ranked([['pricing page redesign',230,'o'],['cms migration',80,'o'],['login bug hunt',56,'o'],['personal website',34,'b'],['deck templates',31,'o'],['github actions',17,'o'],['puzzle game',13,'b'],['budget tracker',9,'g']],230,440),
+  big:'230',head:'turns in one chat. Your song of the year.',warn:'long chats eat limits. /clear is free.',code:'// ~340k tokens re-read per step',right:'▶ on repeat',stickers:STK(S.chat(),528,347,1.9)},
+ {file:'git log --2026',dot:C.y,div:65,body:commits([['19 Apr','5de11dc','p','init:','set up workspace'],['27 Apr','e2db790','p','docs:','book club newsletter'],['11 May','5e85175','p','docs:','bakery promo reel script'],['19 Jun','f892de0','p','docs:','quarterly review deck'],['22 Aug','3212b64','o','feat:','cms migration'],['02 Sep','fa72afd','o','feat:','pricing page redesign'],['07 Sep','c4c1b13','o','fix:','login redirect bug'],['16 Sep','b35ffb0','o','ci:','github actions deploy step'],['13 Oct','089e98c','b','feat:','browser puzzle game'],['23 Oct','643c97d','o','design:','pitch deck templates'],['11 Nov','7256a90','b','chore:','old laptop cleanup'],['12 Nov','4e4bdaf','g','feat:','budget tracker'],['16 Nov','72dca12','g','cron:','daily digest email ×4'],['18 Nov','6c53504','o','feat:','desktop notes app'],['23 Nov','2eaa94e','b','feat:','recipe translator'],['29 Nov','4716795','b','deploy:','portfolio site'],['10 Dec','be176fc','y','HEAD','compiled: claude code 2026']]),big:'235',head:'days from init to HEAD.',code:'<span class="k">work</span> · <span class="f">personal</span> · <span class="s">side-project</span> · <span class="t">admin</span>',right:'17 commits ↑',stickers:STK(S.sparkle(),538,1110,2.0)},
+ {file:'weight_class.txt',dot:C.p,reveal:true,body:ranked([['agentic god · a year',120000,'p'],['leaderboard #1 · a year',67000,'b'],['you · the whole year',1922,'o']],120000,440,v=>(v/1000).toFixed(v<10000?2:0)+'B'),
+  big:'Baby Vibecoder',bigWord:true,head:'your weight class. 1.92B tokens, all in.',warn:'pros burn your whole year in under a week',code:'// 98% was Claude re-reading chats',right:'tokens.total 1.92B',stickers:STK(S.baby(),293,328,2.25)},
+ {file:'you.d.ts',dot:C.p,reveal:true,body:codeLines(['<span class="k">type</span> <span class="f">You</span> = {','  persona:   <span class="s">"Monday-Morning Shipper"</span>;','  peakHour:  <span class="n">11</span>;','  deploysTo: <span class="s">"vercel"</span>;',
+   '  interrupts:<span class="n"> 22</span>;  <span class="c">// "no, not like that"</span>','  please:    <span class="n">5</span>;','  thankYou:  <span class="n">0</span>;   <span class="c">// noted.</span>','};']),
+  big:'Monday-<br>Morning<br>Shipper',bigWord:true,head:'your coding personality.',blurb:'Peaks on Mondays, peaks at 11am. 22 interrupts, 5 pleases, 0 thank-yous. Ships anyway.',right:'Esc ×22',stickers:STK(S.esc(),25,461,2.65)+STK(S.thx(),431,341,2.66)},
+ {file:'compiled.json',dot:C.y,body:codeLines(['{','  <span class="f">"topModel"</span>:    <span class="s">"Sonnet 5"</span>,','  <span class="f">"topTool"</span>:     <span class="s">"Bash"</span>,','  <span class="f">"prompts"</span>:     <span class="n">765</span>,','  <span class="f">"activeDays"</span>:  <span class="n">75</span>,',
+   '  <span class="f">"peakMonth"</span>:   <span class="s">"Aug"</span>,','  <span class="f">"peakHour"</span>:    <span class="s">"11:00"</span>,','  <span class="f">"tokens"</span>:      <span class="s">"1.92B"</span>,','  <span class="f">"weightClass"</span>: <span class="s">"Baby Vibecoder"</span>,','  <span class="f">"persona"</span>:     <span class="s">"Monday-Morning Shipper"</span>,','  <span class="c">// all minimums: old chats auto-delete</span>','}']),
+  big:'EOF',head:'that was your year.',code:'// see you in 2027. Maybe in a fresh chat.',right:'✓ build passed',stickers:STK(S.flower(),515,-45,2.5)+STK(S.burst(),493,863,2.35)},
+];
+
+/* ---------- render + tap-through player (brief 9: no autoplay) ---------- */
+const card=document.getElementById('card'), story=document.getElementById('story');
+card.insertAdjacentHTML('beforeend',SLIDES.map((s,i)=>frame(i+1,SLIDES.length,s)).join(''));
+const slides=[...card.querySelectorAll('.slide')];
+story.innerHTML=slides.map(()=>'<i><b></b></i>').join(''); const bi=[...story.children];
+let cur=0;
+function fit(){ const s=Math.min((innerWidth-24)/1080,(innerHeight-68)/1920); card.style.transform=`translate(-50%,-50%) scale(${s})`; }
+function show(i){ cur=Math.max(0,Math.min(slides.length-1,i)); slides.forEach((s,k)=>s.classList.toggle('on',k===cur)); bi.forEach((b,k)=>b.className=k<cur?'done':k===cur?'now':''); }
+function go(d){ if(cur+d<0||cur+d>=slides.length) return; show(cur+d); document.getElementById('hint').style.opacity=0; }
+addEventListener('keydown',e=>{ if(e.key==='ArrowRight')go(1); else if(e.key==='ArrowLeft')go(-1); });
+addEventListener('resize',fit);
+if(location.hash==='#all'){ document.body.classList.add('all'); document.getElementById('hint').remove();
+  const st=document.getElementById('stage'); slides.forEach(s=>{ const m=document.createElement('div'); m.className='mini'; const c=document.createElement('div'); c.className='card'; const k=s.cloneNode(true); k.classList.add('on'); c.append(k); m.append(c); st.append(m); }); }
+else { fit(); show(0); }
+</script>
+</body>
+</html>

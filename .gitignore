@@ -1,0 +1,20 @@
+# Reference sticker sheets (not ours to publish) and anything built from them
+calibration/*.png
+calibration/*.npy
+calibration/now-or-never.html
+calibration/ring.html
+calibration/cut.html
+calibration/star.html
+calibration/sparkle.html
+calibration/flower.html
+calibration/burst.html
+calibration/fonttest.html
+
+# Personal copy with real data, old builds, superseded spec
+index-suki.html
+index-v1.html
+index-v2-old.html
+specs/
+
+__pycache__/
+.DS_Store

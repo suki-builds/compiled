@@ -1,0 +1,13 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>sticker test sheet</title>
+<style>@font-face{font-family:'JBM';src:url(../fonts/JetBrainsMono-VariableFont_wght.ttf) format('truetype');font-weight:100 800}
+body{margin:0;background:#222;color:#999;font:12px monospace;padding:8px} .pair{display:flex;gap:8px} img,svg{width:594px;height:581px;display:block}</style></head><body>
+<div class="pair"><div><p>reference sheet (1:1)</p><img src="ref-bright.png"></div>
+<div><p>ours (1:1, JetBrains Mono, sample wording)</p><svg id="s" viewBox="0 0 594 581"></svg></div></div>
+<p id="checks"></p>
+<script>
+// always load fresh copies (the local server lets the browser cache them)
+const load=src=>new Promise(r=>{const e=document.createElement('script');e.src=src+'?v='+Date.now();e.onload=r;document.body.appendChild(e);});
+window.ready=(async()=>{await load('test_sheet.js');await load('measure_ink.js');await document.fonts.load('800 20px JBM');
+ document.getElementById('s').innerHTML=drawSheet();document.getElementById('checks').textContent=JSON.stringify(CHECKS);})();
+</script>
+</body></html>

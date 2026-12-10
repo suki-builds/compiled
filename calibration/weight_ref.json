@@ -1,0 +1,13 @@
+{
+ "cut": {
+  "ink_over_sticker": 0.3472768860251131,
+  "ink_over_textbox": 0.38603546705470165
+ },
+ "ring": {
+  "ink_over_band": 0.2440957212469633,
+  "ink_over_disc": 0.10144256452368607
+ },
+ "oval": {
+  "ink_over_shape": 0.07381249672312208
+ }
+}
