@@ -67,3 +67,7 @@ Then open http://localhost:4190. Tap or use ← → to move between cards; add `
 - `plugin/`: the Claude Code plugin (`scripts/compile.mjs` for the stats, `commands/compiled.md` for `/compiled`, `WRITING.md` for the voice rules).
 
 Your data never leaves your computer: no API, no uploads.
+
+## Licence
+
+Code: [MIT](LICENSE). The bundled JetBrains Mono font is under the [SIL Open Font License 1.1](fonts/OFL.txt); the plugin's one-file page embeds it under the same licence.

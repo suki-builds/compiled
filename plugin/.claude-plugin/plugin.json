@@ -2,7 +2,16 @@
   "name": "compiled",
   "version": "0.1.0",
   "description": "Your year in Claude Code as 12 shareable cards. Reads your local logs, writes compiled.json; nothing is uploaded.",
-  "author": { "name": "Suki Park", "url": "https://sukipark.com" },
+  "author": {
+    "name": "Suki Park",
+    "url": "https://sukipark.com"
+  },
   "homepage": "https://sukipark.com/compiled",
-  "keywords": ["year-in-review", "stats", "cards"]
+  "keywords": [
+    "year-in-review",
+    "stats",
+    "cards"
+  ],
+  "license": "MIT",
+  "repository": "https://github.com/suki-builds/compiled"
 }
