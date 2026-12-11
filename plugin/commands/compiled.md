@@ -14,7 +14,10 @@ Make the person's **Compiled** file: their year in Claude Code as 12 cards. Work
 
 3. **Check the limits.** Run `node "${CLAUDE_PLUGIN_ROOT}/scripts/compile.mjs" --check compiled.json`. If it lists problems, rewrite those lines (shorten the setup, keep the joke) and check again until it passes.
 
-4. **Hand it over.** Tell the person, in a few lines:
+4. **Open the cards.** Run `node "${CLAUDE_PLUGIN_ROOT}/scripts/compile.mjs" --open compiled.json`. It writes `compiled.html` (one self-contained file with their data inside) next to `compiled.json` and opens it in their browser. Nothing is uploaded and no website is involved; the page can't make network requests at all.
+
+5. **Hand it over.** Tell the person, in a few lines:
    - their persona and weight class;
-   - that chat titles from `stats.chats` appear on cards 08 and 09 exactly as written, so they can rename or delete any they'd rather not share before posting (offer to do it);
-   - to open **https://sukipark.com/compiled**, press **Make yours** and drop `compiled.json` (it never leaves their browser), then use **Save card** on the ones they want to share.
+   - that chat titles from `stats.chats` appear on cards 08 and 09 exactly as written, so they can rename or delete any they'd rather not share before posting (offer to do it, then run step 4 again);
+   - to click through the cards and use **Save card** on the ones they want to share;
+   - that `compiled.html` and `compiled.json` stay on their computer; delete them whenever they like.

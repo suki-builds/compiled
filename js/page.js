@@ -49,8 +49,9 @@ async function fontData(){ if(fontURL) return fontURL; const b=await (await fetc
 async function savePNG(){
   const btn=$('save'); btn.disabled=true; btn.textContent='Saving…';
   try{
-    await document.fonts.ready; const font=await fontData();
-    const css=[...document.querySelectorAll('style')].map(s=>s.textContent).join('\n').replace(/url\(fonts\/JetBrainsMono-VariableFont_wght\.ttf\)/g,`url(${font})`);
+    await document.fonts.ready;
+    let css=[...document.querySelectorAll('style')].map(s=>s.textContent).join('\n');
+    if(/url\(fonts\//.test(css)){ const font=await fontData(); css=css.replace(/url\(fonts\/JetBrainsMono-VariableFont_wght\.ttf\)/g,`url(${font})`); }   // the local copy has the font inlined already
     const sl=slides[cur].cloneNode(true); sl.classList.add('on','export');
     const wrap=`<div xmlns="http://www.w3.org/1999/xhtml" class="card export" style="position:relative;left:0;top:0;transform:none;border-radius:0;box-shadow:none;font-family:'JetBrains Mono',monospace;color:#EDE6D6"><style>${css}</style>${new XMLSerializer().serializeToString(sl)}</div>`;
     const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920"><foreignObject width="1080" height="1920">${wrap}</foreignObject></svg>`;
@@ -75,7 +76,9 @@ card.addEventListener('touchend',e=>{ if(tx==null) return; const dx=e.changedTou
 addEventListener('resize',fit);
 try{ if(localStorage.getItem('compiled-hint')) $('hint').style.opacity=0; }catch(e){}
 
-/* ---------- start: the sample ---------- */
-fetch('demo.json').then(r=>r.json()).then(async d=>{ await render(d);
+/* ---------- start: your own file (local copy made by /compiled), or the sample ---------- */
+const embedded=document.getElementById('compiled-data');
+if(embedded&&embedded.textContent.trim()!=='null'){ document.body.classList.add('local'); load(embedded.textContent); }
+else fetch('demo.json').then(r=>r.json()).then(async d=>{ await render(d);
   if(location.hash==='#all'){ document.body.classList.add('all');
     const st=$('stage'); slides.forEach(s=>{ const m=document.createElement('div'); m.className='mini'; const c=document.createElement('div'); c.className='card'; const k=s.cloneNode(true); k.classList.add('on'); c.append(k); m.append(c); st.append(m); }); } });

@@ -14,9 +14,17 @@ In Claude Code:
 /compiled
 ```
 
-The plugin's script (Node.js 18+) reads your local Claude Code transcripts, the CLI's prompt history and, if you use it, the Claude desktop app's logs and session list. Your own Claude then writes the jokes, checks them against the length limits, and leaves `compiled.json` in the current folder. Open https://sukipark.com/compiled, press **Make yours** and drop the file. Nothing is uploaded anywhere.
+The plugin's script (Node.js 18+) reads your local Claude Code transcripts, the CLI's prompt history and, if you use it, the Claude desktop app's logs and session list. Your own Claude then writes the jokes and checks them against the length limits. Finally it writes `compiled.html`, a single self-contained page with your data inside, and opens it in your browser. Your data never goes to any website: the page runs from that file and can't make network requests. (The site at sukipark.com/compiled shows a sample and can also open a `compiled.json` in your browser, but you don't need it.)
 
 Chat titles appear on two cards as they are; rename any you'd rather not share before posting.
+
+## Working on the page
+
+After changing `index.html`, `js/` or `fonts/`, rebuild the plugin's one-file copy:
+
+```
+node tools/build-local.mjs
+```
 
 ## Run the page locally
 

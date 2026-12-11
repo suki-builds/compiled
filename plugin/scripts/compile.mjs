@@ -4,9 +4,12 @@
 //
 //   node compile.mjs [--year 2026] [--out compiled.json]   write stats + print a fact sheet for Claude
 //   node compile.mjs --check compiled.json                  check the words Claude wrote against the limits
+//   node compile.mjs --open compiled.json                   make compiled.html next to it and open it (all offline)
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
+import { spawn } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 
 const argv = process.argv.slice(2);
 const arg = (k, d) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : d; };
@@ -31,6 +34,7 @@ const readJSON = f => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } c
 const exists = p => { try { fs.accessSync(p); return true; } catch { return false; } };
 const glob1 = (base, sub) => { try { return fs.readdirSync(base).map(n => path.join(base, n, sub)).filter(exists); } catch { return []; } };
 if (argv.includes('--check')) process.exit(check(arg('--check')));
+if (argv.includes('--open')) process.exit(openCards(arg('--open')));
 
 /* ---------- where things live ---------- */
 const CLAUDE_DIR = process.env.CLAUDE_CONFIG_DIR || path.join(HOME, '.claude');
@@ -248,6 +252,21 @@ function check(file) {
     if (c.warning && !['08', '10'].includes(n)) errs.push(`words.cards.${n}.warning: warnings are only allowed on cards 08 and 10`);
   }
   if (errs.length) { console.log('Fix these, then run --check again:\n- ' + errs.join('\n- ')); return 2; }
-  console.log('All words fit. Open https://sukipark.com/compiled, press "Make yours" and drop ' + path.basename(file) + '.');
+  console.log('All words fit. Next: node compile.mjs --open ' + file);
+  return 0;
+}
+
+/* ---------- --open: a one-file copy of the page with the data inside, opened from disk ---------- */
+function openCards(file) {
+  const d = readJSON(file); if (!d) { console.error(`Can't read ${file}.`); return 1; }
+  const here = path.dirname(fileURLToPath(import.meta.url));
+  let tpl; try { tpl = fs.readFileSync(path.join(here, '..', 'page', 'compiled.template.html'), 'utf8'); } catch { console.error('The page template is missing from the plugin. Reinstall the plugin.'); return 1; }
+  const json = JSON.stringify(d).replace(/</g, '\\u003c');          // nothing in the data can close the <script>
+  const out = path.join(path.dirname(path.resolve(file)), 'compiled.html');
+  fs.writeFileSync(out, tpl.replace('__COMPILED_DATA__', () => json));
+  if (argv.includes('--no-browser')) { console.log(`Wrote ${out}.`); return 0; }
+  const cmd = process.platform === 'win32' ? ['cmd', ['/c', 'start', '""', `"${out}"`]] : process.platform === 'darwin' ? ['open', [out]] : ['xdg-open', [out]];
+  try { spawn(cmd[0], cmd[1], { detached: true, stdio: 'ignore', windowsVerbatimArguments: process.platform === 'win32' }).unref(); } catch {}
+  console.log(`Opened ${out} in your browser. It runs entirely from this file: nothing is uploaded.`);
   return 0;
 }

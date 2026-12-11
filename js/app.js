@@ -123,7 +123,9 @@ function buildCards(d){
     const end=D(x.to), wd=(end.getUTCDay()+6)%7, start=+end-wd*864e5-18*7*864e5; let max=1; const weeks=[];
     for(let w=0;w<19;w++){ const t0=start+w*7*864e5, days=[]; for(let i=0;i<7;i++){ const k=iso(t0+i*864e5); days.push([k,per[k]||0]); } max=Math.max(max,days.reduce((a,[,v])=>a+v,0)); weeks.push([t0,days]); }
     const k=782/max; const before=Object.entries(per).filter(([kk])=>D(kk)<start); const beforeN=before.reduce((a,[,v])=>a+v,0);
-    let out=''; if(beforeN){ const m0=D(before[0][0]).getUTCMonth(), m1=D(before[before.length-1][0]).getUTCMonth(); out+=`<div class="row"><span class="ln"></span><span class="code" style="font-size:28px;color:var(--mute)">// ${MONTHS[m0]}${m0!==m1?'–'+MONTHS[m1]:''}: ${num(beforeN)} prompts</span></div>`; }
+    let out=''; if(beforeN){ const ks=before.filter(([,v])=>v).map(([kk])=>kk).sort(), a0=ks[0], a1=ks[ks.length-1];
+      const lab=a0.slice(0,7)===a1.slice(0,7)?MONTHS[D(a0).getUTCMonth()]:(D(a1).getUTCDate()>=28||a1.slice(0,7)!==iso(start).slice(0,7))?`${MONTHS[D(a0).getUTCMonth()]}–${MONTHS[D(a1).getUTCMonth()]}`:`${fmtDay(a0)}–${fmtDay(a1)}`;
+      out+=`<div class="row"><span class="ln"></span><span class="code" style="font-size:28px;color:var(--mute)">// ${lab}: ${num(beforeN)} prompts</span></div>`; }
     weeks.forEach(([t0,days],w)=>{ let p='',hot=false; days.forEach(([kk,v],i)=>{ if(!v) return; const pk=kk.slice(0,7)===x.peakMonth; hot=hot||pk;
       p+=`<div class="pill" style="width:${Math.max(14,Math.round(v*k))}px;background:${pk?C.o:C.dim};animation-delay:${.1+i*.05}s"></div>`; });
       out+=`<div class="row" style="animation-delay:${w*.03}s"><span class="ln ${hot?'hot':''}">${fmtDay(iso(t0))}</span><div class="bars">${p}</div></div>`; });
