@@ -3,7 +3,10 @@
 const card=document.getElementById('card'), story=document.getElementById('story'), $=id=>document.getElementById(id);
 let slides=[], bi=[], cur=0, mine=false, year='';
 
-function fit(){ const s=Math.min((innerWidth-24)/1080,(innerHeight-124)/1920); card.style.transform=`translate(-50%,-50%) scale(${s})`; }
+// ?bare&card=N shows one card and nothing else (used to embed live cards on the landing page)
+const Q=new URLSearchParams(location.search), BARE=Q.has('bare');
+if(BARE){ document.documentElement.classList.add('bare'); document.body.classList.add('bare'); }
+function fit(){ const s=BARE?Math.min(innerWidth/1080,innerHeight/1920):Math.min((innerWidth-24)/1080,(innerHeight-124)/1920); card.style.transform=`translate(-50%,-50%) scale(${s})`; }
 function show(i){ cur=Math.max(0,Math.min(slides.length-1,i)); slides.forEach((s,k)=>s.classList.toggle('on',k===cur)); bi.forEach((b,k)=>b.className=k<cur?'done':k===cur?'now':''); }
 function go(d){ if(cur+d<0||cur+d>=slides.length) return; show(cur+d); $('hint').style.opacity=0; try{localStorage.setItem('compiled-hint','1');}catch(e){} }
 
@@ -79,6 +82,6 @@ try{ if(localStorage.getItem('compiled-hint')) $('hint').style.opacity=0; }catch
 /* ---------- start: your own file (local copy made by /compiled), or the sample ---------- */
 const embedded=document.getElementById('compiled-data');
 if(embedded&&embedded.textContent.trim()!=='null'){ document.body.classList.add('local'); load(embedded.textContent); }
-else fetch('demo.json').then(r=>r.json()).then(async d=>{ await render(d);
+else fetch('demo.json').then(r=>r.json()).then(async d=>{ await render(d); if(BARE) show((+Q.get('card')||1)-1);
   if(location.hash==='#all'){ document.body.classList.add('all');
     const st=$('stage'); slides.forEach(s=>{ const m=document.createElement('div'); m.className='mini'; const c=document.createElement('div'); c.className='card'; const k=s.cloneNode(true); k.classList.add('on'); c.append(k); m.append(c); st.append(m); }); } });
