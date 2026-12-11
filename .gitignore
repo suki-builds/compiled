@@ -21,3 +21,6 @@ __pycache__/
 
 # Previous static build
 index-v3-static.html
+
+# Real people's generated files
+compiled*.json

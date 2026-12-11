@@ -1,0 +1,13 @@
+{
+  "name": "compiled",
+  "description": "Compiled: your year in Claude Code, as 12 shareable cards.",
+  "owner": { "name": "Suki Park", "url": "https://sukipark.com" },
+  "plugins": [
+    {
+      "name": "compiled",
+      "description": "Your year in Claude Code as 12 shareable cards. Reads your local logs, writes compiled.json; nothing is uploaded.",
+      "source": "./plugin",
+      "homepage": "https://sukipark.com/compiled"
+    }
+  ]
+}
