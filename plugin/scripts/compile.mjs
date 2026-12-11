@@ -212,6 +212,7 @@ const out = {
 fs.writeFileSync(OUT, JSON.stringify(out, null, 1));
 
 /* ---------- fact sheet for Claude (stdout) ---------- */
+const MONTHS_LONG = b => { const f = ['January','February','March','April','May','June','July','August','September','October','November','December']; const a = +b.from.slice(5, 7) - 1, z = +b.to.slice(5, 7) - 1; return a === z ? `all in ${f[a]}` : `mostly ${f[((t0(b.to) + t0(b.from)) / 2 - t0(b.from.slice(0, 7) + '-01')) / DAY > 31 ? z : a]}, ${f[a]}–${f[z]}`; };
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], DN = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 const months = {}; for (const [k, v] of Object.entries(promptsPerDay)) months[k.slice(5, 7)] = (months[k.slice(5, 7)] || 0) + v;
 const pm = Object.entries(months).sort((a, b) => b[1] - a[1])[0];
@@ -222,7 +223,9 @@ const fmtB = v => v >= 1e9 ? (v / 1e9).toFixed(2) + 'B' : (v / 1e6).toFixed(1) +
 const longest = out.stats.chats.slice().sort((a, b) => b.turns - a.turns)[0];
 const active = m => Object.keys(promptsPerDay).filter(k => k.slice(5, 7) === m).length;
 console.log(`Wrote ${OUT}. Facts for the words (every number below is real; use only these):
-- range: ${days[0]} to ${days[days.length - 1]} · ${days.length} active days · best streak ${best.days} days (${best.from}..${best.to}) · longest break ${brk.days} days (${brk.from}..${brk.to})
+- range: ${days[0]} to ${days[days.length - 1]} · ${days.length} active days
+- best streak: ${best.days} days, ${best.from} to ${best.to}
+- longest break: ${brk.days} days off, ${brk.from} to ${brk.to} (${brk.from && brk.to ? MONTHS_LONG(brk) : ''}; a separate time from the streak unless the dates touch)
 - prompts: ${prompts} · replies: ${replies} · busiest day: ${busiest[0]} (${busiest[1]} prompts)
 - peak month: ${MONTHS[+pm[0] - 1]} (${pm[1]} prompts, ${active(pm[0])} active days) · months: ${Object.entries(months).map(([m, v]) => MONTHS[+m - 1] + ' ' + v).join(', ')}
 - by weekday: ${DN.map((d, i) => d + ' ' + dayTot[i]).join(', ')} · busiest weekday: ${DN[pd]}

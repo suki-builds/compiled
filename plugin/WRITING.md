@@ -11,6 +11,7 @@ You are writing the jokes for someone's year in Claude Code. The cards look like
 | **Comment** | `comment` | 43 characters | One dry aside, written without the `//`. Light touch: a wry observation, not a roast. |
 
 - **Never invent a number.** Every number must be in the fact sheet. Every joke points at a real stat.
+- **Never invent an order of events.** Facts listed side by side are not a sequence. Don't link two stats with "then", "after", "before" or "followed by" unless their dates show it. The best streak and the longest break usually happened months apart: name the break by its month instead ("June off"), or use one of them only.
 - **Never mean about the person,** only gently about their habits.
 - **Never trim a joke to fit.** Shorten the setup or drop the comment.
 - Lower case unless it's a name. No emoji. British or American spelling, matching the person.
