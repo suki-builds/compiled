@@ -38,6 +38,14 @@ After changing `index.html`, `js/` or `fonts/`, rebuild the plugin's one-file co
 node tools/build-local.mjs
 ```
 
+## Tests
+
+```
+node tests/fixtures.mjs
+```
+
+Builds fake Claude logs for four made-up people (a 3-day beginner, a 340-day night owl on 178B tokens, a weekends-only PowerShell user, and someone with Korean and emoji chat titles), runs the real script on them, and checks every stat against answers known in advance. The results land in `tests/out/` for checking the cards in the page.
+
 ## Run the page locally
 
 ```

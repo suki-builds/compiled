@@ -9,11 +9,14 @@ const DARK={'#FF6B2C':'#B74000','#3082F6':'#0362D3','#0DC992':'#047654','#FFD23F
 const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const MONTHS_LONG=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const DAYNAMES=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
-const LIMIT={headline:46,comment:43,warning:43,blurb:120,persona:10};
+const LIMIT={headline:46,comment:40,warning:41,blurb:120,persona:10};   // comment/warning: the text after '// ' or '⚠ '
 
 /* ---------- helpers ---------- */
 const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const cut=(s,n)=>{ s=String(s??''); return s.length>n?s.slice(0,n-1).trimEnd()+'…':s; };
+// Width-aware cut: in JetBrains Mono every Latin character is the same width; CJK and emoji fall back to wider fonts (~1.7x).
+const WIDE=/[\u1100-\u115F\u2E80-\uA4CF\uAC00-\uD7A3\uF900-\uFAFF\uFE30-\uFE4F\uFF00-\uFF60\uFFE0-\uFFE6]|[\u{1F000}-\u{1FAFF}]|[\u{20000}-\u{3FFFD}]/u;
+const cw=ch=>WIDE.test(ch)?1.7:1;
+const cut=(s,n)=>{ const cs=[...String(s??'')]; if(cs.reduce((a,c)=>a+cw(c),0)<=n) return cs.join(''); let w=0,out=''; for(const c of cs){ if(w+cw(c)>n-1) break; w+=cw(c); out+=c; } return out.trimEnd()+'…'; };
 const num=n=>Number(n).toLocaleString('en');
 const pad=n=>String(n).padStart(2,'0');
 const D=s=>new Date(s+'T00:00:00Z');
@@ -31,7 +34,9 @@ function barRows(data,{max,scale=820,hot=()=>true,lnFmt=k=>k}){
   return data.map(([k,v],i)=>{const h=hot(k,v);
     return `<div class="row" style="animation-delay:${i*.03}s"><span class="ln ${h?'hot':''}">${lnFmt(k)}</span><div class="bars">${pills(Math.round(v/max*scale),h?C.o:C.dim,SPLITS[i%4])}</div></div>`;}).join(''); }
 function ranked(items,max,scale=520,fmt=num){
-  return items.map(([name,v,c],i)=>`<div class="row" style="height:64px;animation-delay:${i*.04}s"><span class="ln hot">${pad(i+1)}</span><div class="bars">${pills(Math.round(v/max*scale),C[c]||C.dim,i===0?[.12,.55,.33]:null)}<span class="lab">${esc(cut(name,28))} <em>${fmt(v)}</em></span></div></div>`).join(''); }
+  // the label gets whatever room is left after its bar and count (Latin glyph at 28px = 16.8px)
+  const room=(v)=>{ const bar=Math.max(14,Math.round(v/max*scale)); return Math.floor((1080-48-150-40-bar-16-8)/16.8)-String(fmt(v)).length-1; };
+  return items.map(([name,v,c],i)=>`<div class="row" style="height:64px;animation-delay:${i*.04}s"><span class="ln hot">${pad(i+1)}</span><div class="bars">${pills(Math.round(v/max*scale),C[c]||C.dim,i===0?[.12,.55,.33]:null)}<span class="lab">${esc(cut(name,Math.min(28,room(v))))} <em>${fmt(v)}</em></span></div></div>`).join(''); }
 const codeLines=(lines,h=56)=>lines.map((l,i)=>`<div class="row" style="height:${h}px;animation-delay:${i*.04}s"><span class="ln ${l?'hot':''}">${pad(i+1)}</span><span class="code">${l}</span></div>`).join('');
 const sp=(cls,t)=>`<span class="${cls}">${t}</span>`;
 
@@ -120,15 +125,22 @@ function buildCards(d){
 
   // 03 weeks.ts — 19 most recent weeks, earlier ones folded into a comment
   cards.push(()=>{ const per=s.promptsPerDay; if(!per||!x.peakMonth) return null;
-    const end=D(x.to), wd=(end.getUTCDay()+6)%7, start=+end-wd*864e5-18*7*864e5; let max=1; const weeks=[];
+    const monday=t=>t-((new Date(t).getUTCDay()+6)%7)*864e5, W7=7*864e5;
+    let start=monday(+D(x.to))-18*W7; const pmStart=monday(+D(x.peakMonth+'-01'));
+    const pmEnd=Date.UTC(+x.peakMonth.slice(0,4),+x.peakMonth.slice(5),0);
+    if(pmEnd<start) start=Math.max(monday(+D(x.from)),pmStart-W7);          // peak month entirely out of view: move the window to it
+    const endW=start+19*W7; let max=1; const weeks=[];
     for(let w=0;w<19;w++){ const t0=start+w*7*864e5, days=[]; for(let i=0;i<7;i++){ const k=iso(t0+i*864e5); days.push([k,per[k]||0]); } max=Math.max(max,days.reduce((a,[,v])=>a+v,0)); weeks.push([t0,days]); }
     const k=782/max; const before=Object.entries(per).filter(([kk])=>D(kk)<start); const beforeN=before.reduce((a,[,v])=>a+v,0);
     let out=''; if(beforeN){ const ks=before.filter(([,v])=>v).map(([kk])=>kk).sort(), a0=ks[0], a1=ks[ks.length-1];
       const lab=a0.slice(0,7)===a1.slice(0,7)?MONTHS[D(a0).getUTCMonth()]:(D(a1).getUTCDate()>=28||a1.slice(0,7)!==iso(start).slice(0,7))?`${MONTHS[D(a0).getUTCMonth()]}–${MONTHS[D(a1).getUTCMonth()]}`:`${fmtDay(a0)}–${fmtDay(a1)}`;
       out+=`<div class="row"><span class="ln"></span><span class="code" style="font-size:28px;color:var(--mute)">// ${lab}: ${num(beforeN)} prompts</span></div>`; }
+    const after=Object.entries(per).filter(([kk])=>+D(kk)>=endW&&per[kk]), afterN=after.reduce((a,[,v])=>a+v,0);
     weeks.forEach(([t0,days],w)=>{ let p='',hot=false; days.forEach(([kk,v],i)=>{ if(!v) return; const pk=kk.slice(0,7)===x.peakMonth; hot=hot||pk;
       p+=`<div class="pill" style="width:${Math.max(14,Math.round(v*k))}px;background:${pk?C.o:C.dim};animation-delay:${.1+i*.05}s"></div>`; });
       out+=`<div class="row" style="animation-delay:${w*.03}s"><span class="ln ${hot?'hot':''}">${fmtDay(iso(t0))}</span><div class="bars">${p}</div></div>`; });
+    if(afterN){ const a0=after[0][0], a1=after[after.length-1][0]; const lab=a0.slice(0,7)===a1.slice(0,7)?MONTHS[D(a0).getUTCMonth()]:`${MONTHS[D(a0).getUTCMonth()]}–${MONTHS[D(a1).getUTCMonth()]}`;
+      out+=`<div class="row"><span class="ln"></span><span class="code" style="font-size:28px;color:var(--mute)">// ${lab}: ${num(afterN)} more prompts</span></div>`; }
     const pm=+x.peakMonth.slice(5)-1, total=Object.values(x.months).reduce((a,b)=>a+b,0)||1, top2=x.monthsRanked.slice(0,2);
     const share=Math.round(top2.reduce((a,[,v])=>a+v,0)/total*100);
     return {file:'weeks.ts',dot:C.o,body:out,big:MONTHS[pm],bigWord:true,head:H('03',`your peak month. ${num(x.months[x.peakMonth])} prompts.`),code:CM('03',''),
@@ -138,7 +150,7 @@ function buildCards(d){
   // 04 when_you_worked.ts — hours
   cards.push(()=>{ const h=s.hours; if(!Array.isArray(h)||h.length!==24) return null;
     const late=/^0[0-4]:\d\d$/.test(s.latestNight||'')?s.latestNight:null;
-    const c=W('04').comment??(late?`owl: ${late}`:''); const code=`const peak = "${pad(x.peakHour)}:00";`+(c?` // ${cut(c,24)}`:'');
+    const c=W('04').comment??(late?`owl: ${late}`:''); const code=`const peak = "${pad(x.peakHour)}:00";`+(c?` // ${cut(c,18)}`:'');
     return {file:'when_you_worked.ts',dot:C.y,div:65,body:barRows(h.map((v,i)=>[i,v]),{max:Math.max(...h,1),scale:842,hot:k=>k>=9&&k<18,lnFmt:pad}),
       big:`${x.dayShare}%`,head:H('04','of your prompts landed between 9am and 6pm.'),code:esc(code),right:late?`Ln ${late.slice(0,2)}, Col ${late.slice(3)}`:`Ln ${pad(x.peakHour)}, Col 00`,
       stk:late?[{svg:S.late(late),x:552,y:52,sc:1.95}]:[]}; });

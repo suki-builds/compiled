@@ -14,7 +14,10 @@ import { fileURLToPath } from 'node:url';
 const argv = process.argv.slice(2);
 const arg = (k, d) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : d; };
 const HOME = os.homedir();
-const LIMITS = { headline: 46, comment: 43, warning: 43, personaLine: 10, personaLines: 3, blurb: 120 };
+const LIMITS = { headline: 46, comment: 40, warning: 41, personaLine: 10, personaLines: 3, blurb: 120, comment04: 18 };
+// widths, not characters: Korean, Chinese, Japanese and emoji render about 1.7x as wide as Latin letters
+const WIDE = /[\u1100-\u115F\u2E80-\uA4CF\uAC00-\uD7A3\uF900-\uFAFF\uFE30-\uFE4F\uFF00-\uFF60\uFFE0-\uFFE6]|[\u{1F000}-\u{1FAFF}]|[\u{20000}-\u{3FFFD}]/u;
+const width = s => [...String(s)].reduce((a, c) => a + (WIDE.test(c) ? 1.7 : 1), 0);
 
 
 const YEAR = +arg('--year', new Date().getFullYear());
@@ -253,13 +256,13 @@ function check(file) {
   const p = w.persona || [];
   if (!p.length) errs.push('words.persona is empty');
   if (p.length > LIMITS.personaLines) errs.push(`words.persona has ${p.length} lines (max ${LIMITS.personaLines})`);
-  p.forEach((l, i) => l.length > LIMITS.personaLine && errs.push(`words.persona[${i}] "${l}" is ${l.length} chars (max ${LIMITS.personaLine})`));
+  p.forEach((l, i) => width(l) > LIMITS.personaLine && errs.push(`words.persona[${i}] "${l}" is too wide (${width(l)} of ${LIMITS.personaLine})`));
   if (!w.personaBlurb) errs.push('words.personaBlurb is empty');
-  else if (w.personaBlurb.length > LIMITS.blurb) errs.push(`words.personaBlurb is ${w.personaBlurb.length} chars (max ${LIMITS.blurb})`);
+  else if (width(w.personaBlurb) > LIMITS.blurb) errs.push(`words.personaBlurb is too long (${width(w.personaBlurb)} of ${LIMITS.blurb})`);
   for (let i = 1; i <= 12; i++) {
     const n = pad(i), c = (w.cards || {})[n];
     if (!c?.headline) { errs.push(`words.cards.${n}.headline is missing`); continue; }
-    for (const k of ['headline', 'comment', 'warning']) if (c[k] && c[k].length > LIMITS[k]) errs.push(`words.cards.${n}.${k} is ${c[k].length} chars (max ${LIMITS[k]}): "${c[k]}"`);
+    for (const k of ['headline', 'comment', 'warning']) { const max = n === '04' && k === 'comment' ? LIMITS.comment04 : LIMITS[k]; if (c[k] && width(c[k]) > max) errs.push(`words.cards.${n}.${k} is too long (${width(c[k])} of ${max}): "${c[k]}"`); }
     if (c.warning && !['08', '10'].includes(n)) errs.push(`words.cards.${n}.warning: warnings are only allowed on cards 08 and 10`);
   }
   if (errs.length) { console.log('Fix these, then run --check again:\n- ' + errs.join('\n- ')); return 2; }

@@ -7,12 +7,13 @@ You are writing the jokes for someone's year in Claude Code. The cards look like
 | Voice | Field | Limit | Job |
 |---|---|---|---|
 | **Headline** | `headline` | 46 characters | States the stat plainly and confidently, carrying on from the big number above it. |
-| **Warning** | `warning` (cards 08 and 10 only) | 43 characters | The only real jokes. Rare on purpose. |
-| **Comment** | `comment` | 43 characters | One dry aside, written without the `//`. Light touch: a wry observation, not a roast. |
+| **Warning** | `warning` (cards 08 and 10 only) | 41 characters | The only real jokes. Rare on purpose. |
+| **Comment** | `comment` | 40 characters | One dry aside, written without the `//`. Light touch: a wry observation, not a roast. |
 
 - **Never invent a number.** Every number must be in the fact sheet. Every joke points at a real stat.
 - **Never invent an order of events.** Facts listed side by side are not a sequence. Don't link two stats with "then", "after", "before" or "followed by" unless their dates show it. The best streak and the longest break usually happened months apart: name the break by its month instead ("June off"), or use one of them only.
 - **Never mean about the person,** only gently about their habits.
+- **Wide characters count extra.** Korean, Chinese, Japanese and emoji are about 1.7 characters wide each; `--check` measures that.
 - **Never trim a joke to fit.** Shorten the setup or drop the comment.
 - Lower case unless it's a name. No emoji. British or American spelling, matching the person.
 - A comment is optional. Leave it out rather than writing a weak one.
@@ -24,7 +25,7 @@ You are writing the jokes for someone's year in Claude Code. The cards look like
 | 01 | the year | "your year in Claude Code, compiled." | total prompts, one patient model |
 | 02 | active days | "days you showed up. {Month}: {n} of them." | best streak, longest break |
 | 03 | peak month | "your peak month. {n} prompts." | busiest single day |
-| 04 | % between 9am and 6pm | "of your prompts landed between 9am and 6pm." | latest night prompt ("owl: 03:36"), max 24 chars |
+| 04 | % between 9am and 6pm | "of your prompts landed between 9am and 6pm." | latest night prompt ("owl: 03:36"), max 18 chars |
 | 05 | total prompts | "prompts. {Weekday}s did the heavy lifting." | quietest weekday |
 | 06 | tool calls | "tool calls. {Tool} ran a third." | (no comment: the card shows a legend) |
 | 07 | top model | "answered you most. {n} models in all." | loyalty, or variety |

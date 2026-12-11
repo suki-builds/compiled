@@ -243,8 +243,8 @@ There are three voices, each with one job:
 | Voice | Where | Rules |
 |---|---|---|
 | **Headline** | Under the big stat | States the stat plainly and confidently. At most 46 characters. |
-| **`⚠ warning`** | At most **2** cards (08 long chats, 10 weight class) | The only real jokes. Rarity keeps them funny. At most 43 characters. |
-| **`// comment`** | Most cards | One dry aside. **Light touch:** a wry observation, not a roast. At most 43 characters. **Never trim a joke to fit; shorten the setup or drop the comment.** |
+| **`⚠ warning`** | At most **2** cards (08 long chats, 10 weight class) | The only real jokes. Rarity keeps them funny. At most 41 characters after the ⚠. |
+| **`// comment`** | Most cards | One dry aside. **Light touch:** a wry observation, not a roast. At most 40 characters after the `// ` (18 on card 04, which shares its line with code). Korean, Chinese, Japanese and emoji count as 1.7 each. **Never trim a joke to fit; shorten the setup or drop the comment.** |
 
 - **Written by the person's own Claude** from their numbers, following these rules. The plugin ships the rules and around 20 example lines in your voice.
 - **The plugin enforces the limits** (section 5) and has Claude rewrite any field that's too long.

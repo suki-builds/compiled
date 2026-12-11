@@ -26,3 +26,4 @@ index-v3-static.html
 compiled*.json
 compiled*.html
 !plugin/page/compiled.template.html
+tests/out/
