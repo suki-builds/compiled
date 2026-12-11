@@ -23,27 +23,17 @@ async function render(data){
 }
 
 /* ---------- loading a visitor's file (brief 9) ---------- */
-function fail(msg){ const e=$('err'); e.innerHTML=msg; e.classList.add('on'); }
+// The cards come from the plugin's local copy (embedded data) or the sample; a broken embedded file says so in place of the cards.
+function fail(msg){ $('stage').insertAdjacentHTML('beforeend',`<p class="fail">${msg}</p>`); }
 function load(text){
-  $('err').classList.remove('on'); let d;
+  let d;
   try{ d=JSON.parse(text); }catch(e){ return fail('That isn’t a readable <code>compiled.json</code>. Run <code>/compiled</code> again and drop the new file.'); }
   if(!d||typeof d!=='object') return fail('That file is empty. Run <code>/compiled</code> again.');
   if(d.schema!=='compiled/1') return fail('This file comes from a different version of Compiled. Update the plugin, then run <code>/compiled</code> again.');
   if(!d.stats) return fail('Missing <code>stats</code>. Run <code>/compiled</code> again.');
   if(!buildCards(d).length) return fail('There’s nothing to show in that file yet. Run <code>/compiled</code> again after using Claude Code for a bit.');
-  mine=true; $('label').textContent=d.name?`${d.name}’s year`:'Your year'; $('another').hidden=false; document.body.classList.remove('empty'); render(d);
+  mine=true; $('label').textContent=d.name?`${d.name}’s year`:'Your year'; render(d);
 }
-const readFile=f=>f&&f.text().then(load);
-$('make').onclick=()=>{ document.body.classList.add('empty'); $('drop').focus(); };
-$('another').onclick=$('make').onclick;
-$('back').onclick=()=>{ document.body.classList.remove('empty'); if(mine) return; };
-$('drop').onclick=()=>$('file').click();
-$('drop').onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); $('file').click(); } };
-$('file').onchange=e=>readFile(e.target.files[0]);
-['dragover','dragenter'].forEach(t=>$('drop').addEventListener(t,e=>{ e.preventDefault(); $('drop').classList.add('over'); }));
-['dragleave','drop'].forEach(t=>$('drop').addEventListener(t,()=>$('drop').classList.remove('over')));
-$('drop').addEventListener('drop',e=>{ e.preventDefault(); readFile(e.dataTransfer.files[0]); });
-addEventListener('paste',e=>{ if(!document.body.classList.contains('empty')) return; const t=e.clipboardData.getData('text'); if(t) load(t); });
 
 /* ---------- Save card: the bare 1080x1920 card as PNG, fonts embedded ---------- */
 let fontURL=null;

@@ -72,7 +72,7 @@
   .topbar .label{color:#EDE6D6}
   button,.btn{font:inherit;font-size:14px;color:#EDE6D6;background:#191815;border:1px solid #383530;border-radius:8px;padding:9px 16px;cursor:pointer}
   button:hover,.btn:hover{border-color:#A39E92}
-  button.primary{background:#EDE6D6;color:#0E0E0E;border-color:#EDE6D6;font-weight:700}
+  button.primary,a.btn.primary{background:#EDE6D6;color:#0E0E0E;border-color:#EDE6D6;font-weight:700}
   button:disabled{opacity:.6;cursor:default}
   button:focus-visible,.btn:focus-visible,.drop:focus-visible{outline:2px solid #3082F6;outline-offset:2px}
   .panel{position:fixed;inset:52px 0 0;display:none;place-items:center;z-index:60;background:#050505;overflow:auto;padding:24px}
@@ -89,7 +89,8 @@
   .phone-note{display:none;font-size:14px;color:#FFD23F}
   @media (pointer:coarse) and (max-width:820px){.phone-note{display:block}}
   .export,.export *{animation:none!important;transition:none!important}.export .stk{opacity:1!important;transform:none!important}
-  body.local #make,body.local #another{display:none}
+  body.local #make{display:none}
+  .fail{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;font-size:15px;line-height:1.6;color:#EDE6D6;background:#050505}
   html.bare,body.bare{background:transparent} body.bare .topbar,body.bare .bottombar,body.bare .hint,body.bare .tap,body.bare .story{display:none} body.bare .card{box-shadow:none;border-radius:0}
   body.all{overflow:auto} body.all .topbar,body.all .bottombar,body.all .hint{display:none} body.all .stage{position:static;display:flex;flex-wrap:wrap;gap:24px;padding:24px;justify-content:center} body.all .card{display:none}
   .mini{width:270px;height:480px;overflow:hidden;border-radius:12px;flex:none}
@@ -99,19 +100,9 @@
 </style>
 </head>
 <body>
-<div class="topbar" id="topbar"><span class="label" id="label">Suki's year (sample)</span><button class="primary" id="make">Make yours</button></div>
+<div class="topbar" id="topbar"><span class="label" id="label">Suki's year (sample)</span><a class="btn primary" id="make" href="../">Make yours</a></div>
 <div class="stage" id="stage"><div class="card" id="card" role="region" aria-roledescription="carousel" aria-label="Your year in Claude Code"><div class="story" id="story"></div><div class="tap l" id="prev" aria-hidden="true"></div><div class="tap r" id="next" aria-hidden="true"></div></div><div class="hint" id="hint">tap → for the next card</div></div>
-<div class="bottombar" id="bottombar"><button id="save">Save card</button><button id="another" hidden>Load another file</button></div>
-<div class="panel" id="panel"><div class="box">
-  <h1>Make yours</h1>
-  <ol><li>In Claude Code, install the plugin and run <code>/compiled</code>.</li><li>It writes <code>compiled.json</code> in the folder you ran it from.</li><li>Drop that file below.</li></ol>
-  <p class="phone-note">Making cards needs a computer. On a phone you can browse the sample.</p>
-  <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose compiled.json"><b>Drop compiled.json here</b><br>or click to choose it, or paste its contents</div>
-  <input type="file" id="file" accept=".json,application/json" hidden>
-  <div class="err" id="err" role="alert"></div>
-  <p class="privacy">Your file never leaves this browser: nothing is uploaded, and there are no accounts or cookies.</p>
-  <button id="back">← Back to the sample</button>
-</div></div>
+<div class="bottombar" id="bottombar"><button id="save">Save card</button></div>
 <script src="js/stickers.js"></script>
 <script src="js/app.js"></script>
 <script src="js/page.js"></script>
