@@ -232,7 +232,15 @@ console.log(`Wrote ${OUT}. Facts for the words (every number below is real; use 
 - chats: ${out.stats.chats.length} · longest: "${longest?.title}" (${longest?.turns} turns, ${longest?.project})
 - tokens: ${fmtB(total)} total · ${Math.round(tokens.cacheRead / (total || 1) * 100)}% cache re-reads · weight class: ${weightClass}
 - interrupts: ${interrupts} · please: ${please} · thank-yous: ${thanks}
+Chat titles that will appear on cards (08: longest chats; 09: your year as a git log). Ask before sharing:
+${shownTitles().map(t => '  - ' + t).join('\n') || '  (none)'}
 Sources: ${files.length} transcripts, ${desktopLogDirs.length} desktop log folders, ${chats.size} sessions. All totals are minimums (old transcripts auto-delete).`);
+
+function shownTitles() {
+  const c = out.stats.chats, byTurns = c.slice().sort((a, b) => b.turns - a.turns).slice(0, 8);
+  let log = c.filter(x => x.created); if (log.length > 16) { const step = (log.length - 1) / 15; log = Array.from({ length: 16 }, (_, i) => log[Math.round(i * step)]); }
+  return [...new Set([...byTurns, ...log].map(x => `"${x.title}" (${x.project})`))];
+}
 
 /* ---------- --check ---------- */
 function check(file) {

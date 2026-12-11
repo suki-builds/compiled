@@ -4,6 +4,18 @@ Your year in Claude Code, as 12 shareable cards styled like a code editor.
 
 **Status:** the web page works: it shows a sample year (`demo.json`), and **Make yours** loads any `compiled.json` and saves each card as a 1080×1920 PNG. The `/compiled` plugin makes that file from your own logs.
 
+## What it reads, and what leaves your computer
+
+**It reads** (on your computer only): your Claude Code transcripts in `~/.claude/projects`, the CLI's prompt history (`~/.claude/history.jsonl`) and, if you use the Claude desktop app, its logs and session list. Those files contain everything you've typed, so here is exactly what is taken from them: dates and times, counts (prompts, replies, tokens, tool calls, shell command names), model names, and each chat's title, folder name and turn count. Never your prompts, code, files or email address.
+
+**It writes** `compiled.json` (those numbers and titles, plus the jokes) and `compiled.html` (the cards, with that data inside). Both stay in the folder you ran it from; delete them whenever you like.
+
+**What leaves your computer:**
+- **Nothing goes to any website.** The script never makes a network connection (it uses nothing but Node's own file tools: check `plugin/scripts/compile.mjs`), and the cards page can't make network requests at all.
+- **One caveat:** your own Claude writes the jokes, so the fact sheet (the numbers and chat titles above) is part of that Claude Code session and goes to Anthropic like any other message you send. Before anything else, `/compiled` shows you the chat titles that will appear on the cards so you can rename or hide any.
+
+**Permissions:** `/compiled` auto-approves nothing that runs code. Claude Code asks you before each run of the script and shows the full command.
+
 ## Make yours
 
 In Claude Code:
