@@ -10,7 +10,7 @@ In Claude Code:
 
 ```
 /plugin marketplace add suki-builds/compiled
-/plugin install compiled@compiled
+/plugin install compiled@sukipark
 /compiled
 ```
 
