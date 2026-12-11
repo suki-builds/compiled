@@ -256,32 +256,28 @@ There are three voices, each with one job:
 
 ## 8. Stickers
 
-*Full component spec: [specs/sticker.md](specs/sticker.md) (anatomy, API, variants, tokens, placement, states, accessibility).*
+*How they're drawn: [calibration/NOTES.md](calibration/NOTES.md) (rules G1–G9, measured from the reference sheets). Code: `js/stickers.js`. The pixel-art spec in `specs/sticker.md` is retired.*
 
-- **What they're for:** mostly **punchlines.** A sticker appears only where it *is* the joke, plus a small sprinkle of decoration. **Most cards show none.**
-- **How they're drawn:** in code, as pixel art.
-  - One pixel unit on every sticker (**12px**). The only exception is the hero sticker on the two reveal cards, at 24px.
-  - One white die-cut border, exactly **1 unit**, following every step of the shape.
-  - Size changes by adding pixels, never by scaling.
-  - Flat colours from the palette, plus magenta.
-  - Each character is as simple as possible: about 10×10 pixels, symmetrical, readable at a glance.
-  - **All sticker lettering is pixel letters** (a 3×5 grid), including the time strip's digits.
-- **Dark-body characters** (like the owl) get a charcoal body (`#2A2A2A`) so they don't disappear against the ink background.
-- **Where they can land:** two possible spots per card, **the top right of the data area** and **below the stat block**. Most cards use neither. Tilt between −10° and +10°.
-- **The library:** fixed, with every sticker chosen by a rule the script can check.
+- **What they're for:** mostly **punchlines**, plus a light sprinkle of decoration. A text sticker only shows when its stat earns it.
+- **Size:** about 360px across on the 1080px card (by real outline, not bounding box). Spiky marks are sized by eye, a little smaller.
+- **Landing:** each sticker has a hand-tuned spot. If the person's text would collide with it, the page moves it to the nearest clear spot (28px from any text or data, never across the divider). If there is none, the sticker is left off.
+- **Text on stickers** comes from the data but is reduced to safe capitals, digits and `× . - ? # : ! > _`.
 
 | Sticker | Card | Shown when |
 |---|---|---|
-| Streak flame | 02 | Best streak of 7+ days |
-| Owl | 04 | Any prompts between 00:00 and 04:00 |
-| Time strip (latest time) | 04 | Same as the owl (shows only when the latest time is after midnight) |
-| Coffee cup | 04 | Peak hour before 10:00, and no owl |
-| `>_` pill | 06 | The top tool is Bash |
-| Loading ring | 07 | More than 5,000 replies |
-| File-name stack | 08 | The longest chat has 100+ turns |
-| Tier sticker | 10 | One per tier: BABY VIBE CODER? · AGENT HANDLER · AGENTIC GOD |
-| Esc triangle | 11 | 10 or more interrupts |
-| THX ×0 badge | 11 | Thank-yous = 0 (a heart badge if more than 0) |
+| `COMPILED · year` ring | 01 | Always |
+| `n-DAY STREAK` oval | 02 | Best streak of 5+ days |
+| `WEEK AFTER WEEK` donut | 03 | Always |
+| `LAST SEEN hh:mm` ring | 04 | Latest prompt between 00:00 and 04:59 |
+| `MONDAYS ONLY` tag | 05 | The busiest weekday has 22%+ of prompts (names that day) |
+| Tool strips | 06 | Always: `>_ BASH` + top two shell commands, or the top tool and its count |
+| `STILL THINKING` ring | 07 | More than 5,000 replies |
+| Chat strips (`TITLE`, `V2`, `V47-FINAL`, `Vn`) | 08 | The longest chat has 100+ turns |
+| Sparkle | 09 | Always |
+| Tier cut-out | 10 | `BABY VIBE CODER?` · `AGENT HANDLER` · `AGENTIC GOD MODE` |
+| `ESC ×n` oval | 11 | 10+ interrupts |
+| `THX ×n` oval | 11 | Always (×0 is the joke) |
+| Flower + line burst | 12 | Always |
 
 ---
 
@@ -357,6 +353,7 @@ There are two kinds of field. **`stats`** come only from the script; Claude neve
   "year": 2026,
   "generatedAt": "2026-12-10T18:00:00+00:00",
   "timezone": "Europe/London",
+  "name": "Suki",                               // optional; shown as "Suki's year"
   "range": { "from": "2026-04-19", "to": "2026-12-10" },
 
   "stats": {                                   // script only
@@ -367,6 +364,7 @@ There are two kinds of field. **`stats`** come only from the script; Claude neve
     "hours": [45, 23, 12],                     // 24 numbers
     "weekHour": [[0, 0, 0]],                   // 7 rows × 24, Monday first
     "prompts": 765,
+    "toolCalls": 6723,                         // all tool calls (the list below can be just the top ones)
     "replies": 5548,
     "tokens": { "input": 11549, "output": 4515461, "cacheWrite": 38449253, "cacheRead": 1878653008, "total": 1921629271 },
     "tools": [{ "name": "Bash", "count": 2163, "kind": "shell" }],   // kind: shell | files | web | browser | plan | other
@@ -403,4 +401,4 @@ There are two kinds of field. **`stats`** come only from the script; Claude neve
 - **Tier thresholds:** check the proposed 10B / 100B cut-offs against a few real `compiled.json` files, then fix them in the plugin.
 - **macOS paths:** check the log and session paths marked "verify" on a real Mac.
 - **Character limits:** confirm 38, 46 and 10 with real text set in JetBrains Mono.
-- **Current build (rebuilt 10 Dec):** `index.html` now follows this brief: 12 cards, 150 px gutter, fixed dividers, ink status bar with signature, refined palette, self-hosted JetBrains Mono, cream reveal cards, tap-through only. Stickers come from `js/stickers.js` (built from `calibration/`). The old pixel-art sticker spec in `specs/sticker.md` is superseded by `calibration/NOTES.md`. The previous page is kept as `index-v2-old.html`.
+- **Current build (11 Dec):** the page is data-driven. `index.html` is the shell (strict CSP: scripts only from the site, no outside requests); `js/app.js` builds the cards from any `compiled.json`; `js/page.js` runs the demo (`demo.json`, sample names), Make yours, file checks, tap-through and Save card (PNG via an SVG snapshot with the font embedded). Card 09's git log is built from `stats.chats` (dates, titles, projects); commit prefixes are guessed from the titles. Still to build: the plugin itself.

@@ -1,0 +1,591 @@
+{
+ "schema": "compiled/1",
+ "year": 2026,
+ "generatedAt": "2026-12-10T18:00:00+00:00",
+ "timezone": "Europe/London",
+ "name": "Suki",
+ "range": {
+  "from": "2026-04-19",
+  "to": "2026-12-10"
+ },
+ "stats": {
+  "activeDays": 75,
+  "bestStreak": {
+   "days": 6,
+   "from": "2026-08-21",
+   "to": "2026-08-26"
+  },
+  "longestBreak": {
+   "days": 31,
+   "from": "2026-05-19",
+   "to": "2026-06-18"
+  },
+  "promptsPerDay": {
+   "2026-04-19": 11,
+   "2026-04-27": 5,
+   "2026-05-01": 3,
+   "2026-05-11": 3,
+   "2026-05-16": 4,
+   "2026-05-18": 1,
+   "2026-06-19": 3,
+   "2026-07-14": 4,
+   "2026-08-04": 17,
+   "2026-08-05": 5,
+   "2026-08-06": 6,
+   "2026-08-07": 7,
+   "2026-08-08": 6,
+   "2026-08-10": 17,
+   "2026-08-15": 17,
+   "2026-08-16": 7,
+   "2026-08-17": 14,
+   "2026-08-18": 16,
+   "2026-08-19": 1,
+   "2026-08-21": 4,
+   "2026-08-22": 3,
+   "2026-08-23": 45,
+   "2026-08-24": 17,
+   "2026-08-25": 9,
+   "2026-08-26": 1,
+   "2026-08-28": 11,
+   "2026-08-31": 51,
+   "2026-09-01": 17,
+   "2026-09-02": 23,
+   "2026-09-03": 15,
+   "2026-09-04": 30,
+   "2026-09-06": 23,
+   "2026-09-07": 50,
+   "2026-09-08": 7,
+   "2026-09-09": 1,
+   "2026-09-13": 3,
+   "2026-09-14": 2,
+   "2026-09-16": 30,
+   "2026-09-17": 7,
+   "2026-10-13": 5,
+   "2026-10-14": 6,
+   "2026-10-15": 5,
+   "2026-10-16": 6,
+   "2026-10-19": 0,
+   "2026-10-20": 2,
+   "2026-10-21": 5,
+   "2026-10-22": 11,
+   "2026-10-23": 4,
+   "2026-10-26": 10,
+   "2026-10-27": 23,
+   "2026-10-28": 43,
+   "2026-11-02": 2,
+   "2026-11-03": 1,
+   "2026-11-04": 2,
+   "2026-11-06": 17,
+   "2026-11-08": 2,
+   "2026-11-09": 9,
+   "2026-11-11": 4,
+   "2026-11-12": 7,
+   "2026-11-13": 5,
+   "2026-11-14": 0,
+   "2026-11-16": 0,
+   "2026-11-17": 0,
+   "2026-11-18": 8,
+   "2026-11-19": 6,
+   "2026-11-23": 7,
+   "2026-11-25": 4,
+   "2026-11-26": 7,
+   "2026-11-29": 5,
+   "2026-11-30": 30,
+   "2026-12-01": 7,
+   "2026-12-04": 5,
+   "2026-12-08": 2,
+   "2026-12-09": 0,
+   "2026-12-10": 19
+  },
+  "hours": [
+   45,
+   23,
+   12,
+   7,
+   0,
+   0,
+   0,
+   0,
+   6,
+   40,
+   79,
+   94,
+   43,
+   68,
+   57,
+   73,
+   59,
+   21,
+   11,
+   4,
+   7,
+   28,
+   52,
+   36
+  ],
+  "weekHour": [
+   [
+    11,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    18,
+    27,
+    23,
+    9,
+    26,
+    14,
+    21,
+    10,
+    4,
+    0,
+    2,
+    0,
+    7,
+    23,
+    22
+   ],
+   [
+    7,
+    10,
+    5,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    3,
+    6,
+    2,
+    18,
+    7,
+    5,
+    6,
+    0,
+    5,
+    0,
+    2,
+    13,
+    12,
+    7
+   ],
+   [
+    13,
+    6,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    9,
+    5,
+    11,
+    9,
+    17,
+    13,
+    25,
+    13,
+    4,
+    0,
+    0,
+    0,
+    3,
+    4,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    17,
+    8,
+    0,
+    4,
+    6,
+    11,
+    14,
+    5,
+    6,
+    0,
+    3,
+    3,
+    5,
+    1
+   ],
+   [
+    7,
+    7,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    10,
+    12,
+    18,
+    14,
+    1,
+    3,
+    1,
+    15,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    11,
+    6,
+    1,
+    0,
+    0,
+    1,
+    5,
+    0,
+    2,
+    1,
+    2,
+    0,
+    1
+   ],
+   [
+    7,
+    0,
+    6,
+    7,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    15,
+    17,
+    3,
+    1,
+    14,
+    10,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    8,
+    5
+   ]
+  ],
+  "prompts": 765,
+  "replies": 5548,
+  "tokens": {
+   "input": 11549,
+   "output": 4515461,
+   "cacheWrite": 38449253,
+   "cacheRead": 1878653008,
+   "total": 1921629271
+  },
+  "toolCalls": 6723,
+  "tools": [
+   {
+    "name": "Bash",
+    "count": 2163,
+    "kind": "shell"
+   },
+   {
+    "name": "Edit",
+    "count": 669,
+    "kind": "files"
+   },
+   {
+    "name": "Read",
+    "count": 508,
+    "kind": "files"
+   },
+   {
+    "name": "WebSearch",
+    "count": 369,
+    "kind": "web"
+   },
+   {
+    "name": "Write",
+    "count": 297,
+    "kind": "files"
+   },
+   {
+    "name": "javascript",
+    "count": 285,
+    "kind": "browser"
+   },
+   {
+    "name": "WebFetch",
+    "count": 235,
+    "kind": "web"
+   },
+   {
+    "name": "navigate",
+    "count": 212,
+    "kind": "browser"
+   },
+   {
+    "name": "computer",
+    "count": 212,
+    "kind": "browser"
+   },
+   {
+    "name": "browser_batch",
+    "count": 163,
+    "kind": "browser"
+   },
+   {
+    "name": "update_plan",
+    "count": 149,
+    "kind": "plan"
+   },
+   {
+    "name": "Grep",
+    "count": 140,
+    "kind": "files"
+   }
+  ],
+  "shell": [
+   {
+    "command": "git",
+    "count": 384
+   },
+   {
+    "command": "rm",
+    "count": 84
+   }
+  ],
+  "models": [
+   {
+    "id": "claude-sonnet-5",
+    "replies": 2955
+   },
+   {
+    "id": "claude-opus-5-5",
+    "replies": 1679
+   },
+   {
+    "id": "claude-opus-5",
+    "replies": 504
+   },
+   {
+    "id": "claude-sonnet-5-5",
+    "replies": 128
+   },
+   {
+    "id": "claude-opus-4-7",
+    "replies": 100
+   },
+   {
+    "id": "claude-fable-5-2",
+    "replies": 78
+   },
+   {
+    "id": "claude-haiku-5-5",
+    "replies": 39
+   },
+   {
+    "id": "claude-opus-4-8",
+    "replies": 31
+   },
+   {
+    "id": "claude-sonnet-4-6",
+    "replies": 28
+   }
+  ],
+  "chats": [
+   {
+    "title": "set up workspace",
+    "turns": 12,
+    "project": "admin",
+    "created": "2026-04-19"
+   },
+   {
+    "title": "book club newsletter",
+    "turns": 8,
+    "project": "admin",
+    "created": "2026-04-27"
+   },
+   {
+    "title": "bakery promo reel script",
+    "turns": 6,
+    "project": "admin",
+    "created": "2026-05-11"
+   },
+   {
+    "title": "quarterly review deck",
+    "turns": 10,
+    "project": "admin",
+    "created": "2026-06-19"
+   },
+   {
+    "title": "cms migration",
+    "turns": 80,
+    "project": "work",
+    "created": "2026-08-22"
+   },
+   {
+    "title": "pricing page redesign",
+    "turns": 230,
+    "project": "work",
+    "created": "2026-09-02"
+   },
+   {
+    "title": "login bug hunt",
+    "turns": 56,
+    "project": "work",
+    "created": "2026-09-07"
+   },
+   {
+    "title": "github actions deploy step",
+    "turns": 17,
+    "project": "work",
+    "created": "2026-09-16"
+   },
+   {
+    "title": "browser puzzle game",
+    "turns": 13,
+    "project": "personal",
+    "created": "2026-10-13"
+   },
+   {
+    "title": "pitch deck templates",
+    "turns": 31,
+    "project": "work",
+    "created": "2026-10-23"
+   },
+   {
+    "title": "old laptop cleanup",
+    "turns": 5,
+    "project": "personal",
+    "created": "2026-11-11"
+   },
+   {
+    "title": "budget tracker",
+    "turns": 9,
+    "project": "side-project",
+    "created": "2026-11-12"
+   },
+   {
+    "title": "daily digest email",
+    "turns": 7,
+    "project": "side-project",
+    "created": "2026-11-16"
+   },
+   {
+    "title": "desktop notes app",
+    "turns": 12,
+    "project": "work",
+    "created": "2026-11-18"
+   },
+   {
+    "title": "recipe translator",
+    "turns": 11,
+    "project": "personal",
+    "created": "2026-11-23"
+   },
+   {
+    "title": "portfolio site",
+    "turns": 34,
+    "project": "personal",
+    "created": "2026-11-29"
+   }
+  ],
+  "interrupts": 22,
+  "please": 5,
+  "thanks": 0,
+  "latestNight": "03:36",
+  "weightClass": "Baby Vibecoder"
+ },
+ "words": {
+  "persona": [
+   "Monday-",
+   "Morning",
+   "Shipper"
+  ],
+  "personaBlurb": "Peaks on Mondays, peaks at 11am. 22 interrupts, 5 pleases, 0 thank-yous. Ships anyway.",
+  "cards": {
+   "01": {
+    "headline": "your year in Claude Code, compiled.",
+    "comment": "765 prompts. One very patient model."
+   },
+   "02": {
+    "headline": "days you showed up. August: 19 of them.",
+    "comment": "best run: 6 days. June off. Healthy."
+   },
+   "03": {
+    "headline": "your peak month. 254 prompts.",
+    "comment": "31 Aug, bank holiday Monday: 51 prompts"
+   },
+   "04": {
+    "headline": "of your prompts landed between 9am and 6pm.",
+    "comment": "owl: 03:36"
+   },
+   "05": {
+    "headline": "prompts. Mondays did the heavy lifting.",
+    "comment": "Saturdays: 30. Claude gets a weekend."
+   },
+   "06": {
+    "headline": "tool calls. Bash ran a third."
+   },
+   "07": {
+    "headline": "answered you most. 9 models in all.",
+    "comment": "loyal, but not exclusive."
+   },
+   "08": {
+    "headline": "turns in one chat. Your song of the year.",
+    "warning": "long chats eat limits. /clear is free.",
+    "comment": "~340k tokens re-read per step"
+   },
+   "09": {
+    "headline": "days from init to HEAD."
+   },
+   "10": {
+    "headline": "your weight class. 1.92B tokens, all in.",
+    "warning": "pros burn your whole year in under a week",
+    "comment": "98% was Claude re-reading chats"
+   },
+   "11": {
+    "headline": "your coding personality."
+   },
+   "12": {
+    "headline": "that was your year.",
+    "comment": "see you in 2027. Maybe in a fresh chat."
+   }
+  }
+ }
+}
