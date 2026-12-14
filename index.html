@@ -90,6 +90,11 @@
   @media (pointer:coarse) and (max-width:820px){.phone-note{display:block}}
   .export,.export *{animation:none!important;transition:none!important}.export .stk{opacity:1!important;transform:none!important}
   body.local #make{display:none}
+  .sharewrap{position:relative}
+  .sharemenu{position:absolute;bottom:calc(100% + 10px);right:0;width:260px;display:flex;flex-direction:column;gap:6px;padding:10px;background:#0E0E0E;border:1px solid #383530;border-radius:12px;box-shadow:0 16px 40px rgba(0,0,0,.6);z-index:60}
+  .sharemenu[hidden],.sharemenu [hidden]{display:none}
+  .sharemenu button,.sharemenu .btn{text-align:left;text-decoration:none;display:block}
+  .sh-note{font-size:12px;line-height:1.5;color:#8A857A;padding:4px 2px 0}
   .fail{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;font-size:15px;line-height:1.6;color:#EDE6D6;background:#050505}
   html.bare,body.bare{background:transparent} body.bare .topbar,body.bare .bottombar,body.bare .hint,body.bare .tap,body.bare .story{display:none} body.bare .card{box-shadow:none;border-radius:0}
   body.all{overflow:auto} body.all .topbar,body.all .bottombar,body.all .hint{display:none} body.all .stage{position:static;display:flex;flex-wrap:wrap;gap:24px;padding:24px;justify-content:center} body.all .card{display:none}
@@ -102,7 +107,7 @@
 <body>
 <div class="topbar" id="topbar"><span class="label" id="label">Suki's year (sample)</span><a class="btn primary" id="make" href="../">Make yours</a></div>
 <div class="stage" id="stage"><div class="card" id="card" role="region" aria-roledescription="carousel" aria-label="Your year in Claude Code"><div class="story" id="story"></div><div class="tap l" id="prev" aria-hidden="true"></div><div class="tap r" id="next" aria-hidden="true"></div></div><div class="hint" id="hint">tap → for the next card</div></div>
-<div class="bottombar" id="bottombar"><button id="save">Save card</button></div>
+<div class="bottombar" id="bottombar"><button id="save">Save card</button><button id="saveall">Save all 12</button><span class="sharewrap"><button id="share" aria-haspopup="true" aria-expanded="false">Share ▴</button><div class="sharemenu" id="sharemenu" hidden></div></span></div>
 <script src="js/stickers.js"></script>
 <script src="js/app.js"></script>
 <script src="js/page.js"></script>

@@ -320,7 +320,7 @@ landing ──"Make yours"──► empty ──drop/paste file──► checkin
 - **Text over its limit** (from a hand-edited file): the page cuts it off with "…" rather than breaking the layout.
 
 ### Export
-**Each card as a PNG** (1080×1920). No zip, square format or file download for now.
+**Each card as a PNG** (1080×1920), or **Save all 12** as one zip (`compiled-2026.zip`, written in the browser, no library). **Share**: the system share sheet where the browser has one; otherwise **Copy image** plus links that open X, LinkedIn, Bluesky or Threads with the post text pre-filled ("My year in Claude Code, compiled. Make yours: sukipark.com/compiled"). Nothing is posted automatically.
 
 ---
 
