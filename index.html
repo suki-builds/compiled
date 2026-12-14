@@ -46,11 +46,10 @@
   .status .sig{color:var(--b);font-weight:400}.status .r{color:var(--cream);font-weight:600}
   .k{color:var(--o)}.f{color:var(--b)}.s{color:var(--g)}.n{color:var(--y)}.c{color:var(--mute)}.t{color:var(--p)}
   .cal{display:flex;gap:6px;padding-left:40px}.cal i{width:20px;height:20px;border-radius:4px;background:var(--raised)}
-  /* card 05 heatmap: 24 squares filling the 842px data column, in card 02's proportions (corner 20%, gap ~30% of the square) */
-  .heat{display:grid;grid-template-columns:repeat(24,1fr);gap:8px;margin-left:40px;width:842px}.heat i{aspect-ratio:1;border-radius:20%;background:var(--raised)}
-  .row.hm{height:auto;padding:4px 0}
-  .axis{display:grid;grid-template-columns:repeat(24,1fr);gap:8px;margin-left:40px;width:842px;font-size:26px;color:var(--mute)}.axis span{white-space:nowrap}
-  .key{display:flex;align-items:center;gap:7px;padding-left:40px;font-size:24px;color:var(--mute)}.key i{width:22px;height:22px;border-radius:4px}
+  /* card 05 heatmap: 12 squares a day (2 hours each) on the standard 64px line, card 02's proportions (corner 20%, gap ~30%) */
+  .heat{display:grid;grid-template-columns:repeat(12,48px);gap:14px;padding-left:40px}.heat i{width:48px;height:48px;border-radius:20%;background:var(--raised)}
+  .htot{padding-left:24px;font-size:28px;color:var(--mute)}
+  .axis{display:grid;grid-template-columns:repeat(12,48px);gap:14px;padding-left:40px;font-size:26px;color:var(--mute)}.axis span{white-space:nowrap}
   .commit{display:flex;align-items:center;height:56px}
   .commit .ln{width:150px;flex:none;padding-right:20px;text-align:right;font-size:28px;color:var(--mute)}
   .commit .ln.hot{color:var(--cream)}
