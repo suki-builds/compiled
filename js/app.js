@@ -4,7 +4,8 @@
 /* ---------- palette ---------- */
 const C={o:'#FF6B2C',b:'#3082F6',g:'#0DC992',y:'#FFD23F',p:'#EEA4FF',dim:'#383530'};
 const ORDER=['o','b','g','p'];                                   // category order (brief 4)
-const HEAT=['#191815','#59220C','#97390E','#D25116','#FF7C49'];
+const HEAT=['#191815','#13265A','#1C49B8','#2F7BFF','#7DB3FF'];   // electric blue ramp, card 05
+const ROT=['o','b','g','y','p'];                                   // card 02: each month's active days get their own colour
 const DARK={'#FF6B2C':'#B74000','#3082F6':'#0362D3','#0DC992':'#047654','#FFD23F':'#7C6301','#EEA4FF':'#904BA0','#383530':'#C1BDB4'};
 const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const MONTHS_LONG=['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -117,7 +118,7 @@ function buildCards(d){
     for(let y=a.getUTCFullYear(),m=a.getUTCMonth(); y<b.getUTCFullYear()||(y===b.getUTCFullYear()&&m<=b.getUTCMonth()); m===11?(y++,m=0):m++){
       const len=new Date(Date.UTC(y,m+1,0)).getUTCDate(), last=(y===b.getUTCFullYear()&&m===b.getUTCMonth())?b.getUTCDate():len; let cells='',act=0;
       for(let dd=1;dd<=31;dd++){ const key=`${y}-${pad(m+1)}-${pad(dd)}`, on=key in per; if(on) act++;
-        cells+=`<i style="${dd>last?'opacity:0;':''}${on?`background:${streak.has(key)?C.o:C.dim}`:''}"></i>`; }
+        cells+=`<i style="${dd>last?'opacity:0;':''}${on?`background:${C[ROT[rows.length%5]]};`:''}${on&&streak.has(key)?'outline:3px solid var(--cream);outline-offset:1px;':''}"></i>`; }
       rows.push(`<div class="row" style="height:64px;animation-delay:${rows.length*.05}s"><span class="ln ${act?'hot':''}">${MONTHS[m]}</span><div class="cal">${cells}</div></div>`); }
     const n=s.bestStreak?.days||0;
     return {file:'streaks.ts',dot:C.g,body:rows.slice(-12).join(''),big:num(s.activeDays),head:H('02','days you showed up.'),code:CM('02',n?`best run: ${n} days.`:''),right:`first: ${fmtDay(x.from)}`,
@@ -157,10 +158,13 @@ function buildCards(d){
 
   // 05 prompts.ts — week × hour heatmap
   cards.push(()=>{ const wh=s.weekHour; if(!Array.isArray(wh)||wh.length!==7||s.prompts==null) return null; const lvl=v=>v===0?0:v<=3?1:v<=8?2:v<=15?3:4;
-    const body=DAYNAMES.map((n,r)=>`<div class="row" style="height:72px;animation-delay:${r*.05}s"><span class="ln ${r===x.peakDay?'hot':''}">${n}</span><div class="heat">${wh[r].map(v=>`<i style="background:${HEAT[lvl(v)]}"></i>`).join('')}</div></div>`).join('')
-      +`<div class="row"><span class="ln"></span><div class="axis">${Array.from({length:24},(_,hh)=>`<span>${[0,6,12,18].includes(hh)?pad(hh):''}</span>`).join('')}</div></div>`;
+    const maxDay=Math.max(...x.dayTotals,1);
+    const body=DAYNAMES.map((n,r)=>`<div class="row" style="height:64px;animation-delay:${r*.05}s"><span class="ln ${r===x.peakDay?'hot':''}">${n}</span><div class="heat">${wh[r].map(v=>`<i style="background:${HEAT[lvl(v)]}"></i>`).join('')}</div></div>`).join('')
+      +`<div class="row"><span class="ln"></span><div class="axis">${Array.from({length:24},(_,hh)=>`<span>${[0,6,12,18].includes(hh)?pad(hh):''}</span>`).join('')}</div></div>`
+      +`<div class="row" style="height:72px"><span class="ln"></span><div class="key">less ${HEAT.map(c=>`<i style="background:${c}"></i>`).join('')} more</div></div>`
+      +DAYNAMES.map((n,r)=>{ const hot=r===x.peakDay; return `<div class="row" style="height:40px;animation-delay:${.3+r*.04}s"><span class="ln ${hot?'hot':''}">${n}</span><div class="bars">${pills(Math.round(x.dayTotals[r]/maxDay*560),hot?HEAT[3]:C.dim)}<span class="lab"${hot?' style="color:'+HEAT[3]+';font-weight:800"':''}>${num(x.dayTotals[r])}</span></div></div>`; }).join('');
     const share=x.dayTotals[x.peakDay]/(s.prompts||1);
-    return {file:'prompts.ts',dot:C.o,body,big:num(s.prompts),head:H('05',`prompts. ${DAYNAMES[x.peakDay]} was busiest.`),code:CM('05',''),right:`${DAYNAMES[x.peakDay]} ×${num(x.dayTotals[x.peakDay])}`,
+    return {file:'prompts.ts',dot:C.b,body,big:num(s.prompts),head:H('05',`prompts. ${DAYNAMES[x.peakDay]} was busiest.`),code:CM('05',''),right:`${DAYNAMES[x.peakDay]} ×${num(x.dayTotals[x.peakDay])}`,
       stk:share>=.22?[{svg:S.tag([['MONDAYS','TUESDAYS','WEDNESDAYS','THURSDAYS','FRIDAYS','SATURDAYS','SUNDAYS'][x.peakDay],'ONLY']),x:593,y:985,sc:1.6}]:[]}; });
 
   // 06 top_tools.sh
