@@ -46,8 +46,10 @@
   .status .sig{color:var(--b);font-weight:400}.status .r{color:var(--cream);font-weight:600}
   .k{color:var(--o)}.f{color:var(--b)}.s{color:var(--g)}.n{color:var(--y)}.c{color:var(--mute)}.t{color:var(--p)}
   .cal{display:flex;gap:6px;padding-left:40px}.cal i{width:20px;height:20px;border-radius:4px;background:var(--raised)}
-  .heat{display:flex;gap:5px;padding-left:40px}.heat i{width:26px;height:52px;border-radius:5px;background:var(--raised)}
-  .axis{display:flex;padding-left:40px;font-size:28px;color:var(--mute)}.axis span{width:31px;white-space:nowrap}
+  /* card 05 heatmap: 24 rounded squares that always fill the 842px data column; rows are as tall as the squares */
+  .heat{display:grid;grid-template-columns:repeat(24,1fr);gap:7px;margin-left:40px;width:842px}.heat i{aspect-ratio:1;border-radius:26%;background:var(--raised)}
+  .row.hm{height:auto;padding:3.5px 0}
+  .axis{display:grid;grid-template-columns:repeat(24,1fr);gap:7px;margin-left:40px;width:842px;font-size:26px;color:var(--mute)}.axis span{white-space:nowrap}
   .key{display:flex;align-items:center;gap:7px;padding-left:40px;font-size:24px;color:var(--mute)}.key i{width:22px;height:22px;border-radius:4px}
   .commit{display:flex;align-items:center;height:56px}
   .commit .ln{width:150px;flex:none;padding-right:20px;text-align:right;font-size:28px;color:var(--mute)}
@@ -464,10 +466,10 @@ function buildCards(d){
   // 05 prompts.ts — week × hour heatmap
   cards.push(()=>{ const wh=s.weekHour; if(!Array.isArray(wh)||wh.length!==7||s.prompts==null) return null; const lvl=v=>v===0?0:v<=3?1:v<=8?2:v<=15?3:4;
     const maxDay=Math.max(...x.dayTotals,1);
-    const body=DAYNAMES.map((n,r)=>`<div class="row" style="height:64px;animation-delay:${r*.05}s"><span class="ln ${r===x.peakDay?'hot':''}">${n}</span><div class="heat">${wh[r].map(v=>`<i style="background:${HEAT[lvl(v)]}"></i>`).join('')}</div></div>`).join('')
+    const body=DAYNAMES.map((n,r)=>`<div class="row hm" style="animation-delay:${r*.05}s"><span class="ln ${r===x.peakDay?'hot':''}">${n}</span><div class="heat">${wh[r].map(v=>`<i style="background:${HEAT[lvl(v)]}"></i>`).join('')}</div></div>`).join('')
       +`<div class="row"><span class="ln"></span><div class="axis">${Array.from({length:24},(_,hh)=>`<span>${[0,6,12,18].includes(hh)?pad(hh):''}</span>`).join('')}</div></div>`
       +`<div class="row" style="height:72px"><span class="ln"></span><div class="key">less ${HEAT.map(c=>`<i style="background:${c}"></i>`).join('')} more</div></div>`
-      +DAYNAMES.map((n,r)=>{ const hot=r===x.peakDay; return `<div class="row" style="height:40px;animation-delay:${.3+r*.04}s"><span class="ln ${hot?'hot':''}">${n}</span><div class="bars">${pills(Math.round(x.dayTotals[r]/maxDay*560),hot?HEAT[3]:C.dim)}<span class="lab"${hot?' style="color:'+HEAT[3]+';font-weight:800"':''}>${num(x.dayTotals[r])}</span></div></div>`; }).join('');
+      +DAYNAMES.map((n,r)=>{ const hot=r===x.peakDay; return `<div class="row" style="height:46px;animation-delay:${.3+r*.04}s"><span class="ln ${hot?'hot':''}">${n}</span><div class="bars">${pills(Math.round(x.dayTotals[r]/maxDay*560),hot?HEAT[3]:C.dim)}<span class="lab"${hot?' style="color:'+HEAT[3]+';font-weight:800"':''}>${num(x.dayTotals[r])}</span></div></div>`; }).join('');
     const share=x.dayTotals[x.peakDay]/(s.prompts||1);
     return {file:'prompts.ts',dot:C.b,body,big:num(s.prompts),head:H('05',`prompts. ${DAYNAMES[x.peakDay]} was busiest.`),code:CM('05',''),right:`${DAYNAMES[x.peakDay]} ×${num(x.dayTotals[x.peakDay])}`,
       stk:share>=.22?[{svg:S.tag([['MONDAYS','TUESDAYS','WEDNESDAYS','THURSDAYS','FRIDAYS','SATURDAYS','SUNDAYS'][x.peakDay],'ONLY']),x:593,y:985,sc:1.6}]:[]}; });
