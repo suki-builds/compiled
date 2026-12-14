@@ -161,8 +161,8 @@ function buildCards(d){
     const maxDay=Math.max(...x.dayTotals,1);
     const body=DAYNAMES.map((n,r)=>`<div class="row hm" style="animation-delay:${r*.05}s"><span class="ln ${r===x.peakDay?'hot':''}">${n}</span><div class="heat">${wh[r].map(v=>`<i style="background:${HEAT[lvl(v)]}"></i>`).join('')}</div></div>`).join('')
       +`<div class="row"><span class="ln"></span><div class="axis">${Array.from({length:24},(_,hh)=>`<span>${[0,6,12,18].includes(hh)?pad(hh):''}</span>`).join('')}</div></div>`
-      +`<div class="row" style="height:72px"><span class="ln"></span><div class="key">less ${HEAT.map(c=>`<i style="background:${c}"></i>`).join('')} more</div></div>`
-      +DAYNAMES.map((n,r)=>{ const hot=r===x.peakDay; return `<div class="row" style="height:46px;animation-delay:${.3+r*.04}s"><span class="ln ${hot?'hot':''}">${n}</span><div class="bars">${pills(Math.round(x.dayTotals[r]/maxDay*560),hot?HEAT[3]:C.dim)}<span class="lab"${hot?' style="color:'+HEAT[3]+';font-weight:800"':''}>${num(x.dayTotals[r])}</span></div></div>`; }).join('');
+      +`<div class="row" style="height:52px"><span class="ln"></span><div class="key">less ${HEAT.map(c=>`<i style="background:${c}"></i>`).join('')} more</div></div>`
+      +DAYNAMES.map((n,r)=>{ const hot=r===x.peakDay; return `<div class="row" style="height:62px;animation-delay:${.3+r*.04}s"><span class="ln ${hot?'hot':''}">${n}</span><div class="bars">${pills(Math.round(x.dayTotals[r]/maxDay*560),hot?HEAT[3]:C.dim)}<span class="lab"${hot?' style="color:'+HEAT[3]+';font-weight:800"':''}>${num(x.dayTotals[r])}</span></div></div>`; }).join('');
     const share=x.dayTotals[x.peakDay]/(s.prompts||1);
     return {file:'prompts.ts',dot:C.b,body,big:num(s.prompts),head:H('05',`prompts. ${DAYNAMES[x.peakDay]} was busiest.`),code:CM('05',''),right:`${DAYNAMES[x.peakDay]} ×${num(x.dayTotals[x.peakDay])}`,
       stk:share>=.22?[{svg:S.tag([['MONDAYS','TUESDAYS','WEDNESDAYS','THURSDAYS','FRIDAYS','SATURDAYS','SUNDAYS'][x.peakDay],'ONLY']),x:593,y:985,sc:1.6}]:[]}; });
