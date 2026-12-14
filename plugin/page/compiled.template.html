@@ -517,6 +517,8 @@ function buildCards(d){
     if(s.interrupts!=null) lines.push(`  interrupts:${sp('n',' '+num(s.interrupts))};${s.interrupts>=10?'  '+sp('c','// "no, not like that"'):''}`);
     if(s.please!=null) lines.push(`  please:    ${sp('n',num(s.please))};`);
     if(s.thanks!=null) lines.push(`  thankYou:  ${sp('n',num(s.thanks))};   ${sp('c',s.thanks?'// appreciated.':'// noted.')}`);
+    if(s.fillers?.total!=null){ const top=Object.entries(s.fillers.words||{}).sort((x,y)=>y[1]-x[1]).slice(0,2).map(([w,n])=>`${esc(w)} ×${num(n)}`).join(', ');
+      lines.push(`  fillers:   ${sp('n',num(s.fillers.total))};   ${sp('c',s.fillers.total?`// ${top}`:'// decisive.')}`); }
     lines.push('};');
     const stk=[]; if((s.interrupts||0)>=10) stk.push({svg:S.esc(s.interrupts),x:25,y:461,sc:2.65}); if(s.thanks!=null) stk.push({svg:S.thx(s.thanks),x:431,y:341,sc:2.66});
     return {file:'you.d.ts',dot:C.p,reveal:true,body:codeLines(lines),big:per.map(esc).join('<br>'),bigWord:true,head:H('11','your coding personality.'),

@@ -25,7 +25,7 @@ const PEOPLE = [
     interrupts: 410, please: 0, thanks: 0, latest: '04:59' },
   { id: 'weekender', name: 'Sam', days: range('2026-03-07', 30, 7).flatMap(d => { const s = new Date(d + 'T12:00:00'); s.setDate(s.getDate() + 1); return [[d, 18], [key(s), 9]]; }), hours: [9, 10, 11, 13],
     models: { 'claude-sonnet-5': 5, 'claude-fable-5-2': 1 }, tools: { PowerShell: 6, Write: 2, WebFetch: 1 }, toolsPerReply: 1, tokensPerReply: 3e7,
-    chats: [['garden planner', 120], ['budget sheet', 40], ['photo sorter', 25]], interrupts: 12, please: 30, thanks: 25 },
+    chats: [['garden planner', 120], ['budget sheet', 40], ['photo sorter', 25]], interrupts: 12, please: 30, thanks: 25, fillerEvery: 9 },
   { id: 'unicode', name: '김하늘', days: range('2026-12-01', 10, 1).map(d => [d, 12]), hours: [10, 11, 12],
     models: { 'claude-opus-5-5': 1 }, tools: { Edit: 2, Bash: 1 }, toolsPerReply: 1, tokensPerReply: 1e6,
     chats: [['증보산림경제 번역 파이프라인 🚀 with a very long title that goes on and on', 140], ['Ünïcödé & <weird> "quotes"', 30], ['😀😀😀', 10]],
@@ -36,7 +36,7 @@ const PEOPLE = [
 function build(p) {
   const dir = path.join(OUT, 'home-' + p.id), claude = path.join(dir, '.claude'), proj = path.join(claude, 'projects', 'p1');
   fs.mkdirSync(proj, { recursive: true });
-  const truth = { prompts: 0, days: new Set(), hours: Array(24).fill(0), replies: 0, tokens: 0, tools: {}, models: {}, interrupts: p.interrupts, please: p.please, thanks: p.thanks, latest: null };
+  const truth = { prompts: 0, days: new Set(), hours: Array(24).fill(0), replies: 0, tokens: 0, tools: {}, models: {}, interrupts: p.interrupts, please: p.please, thanks: p.thanks, latest: null, fillers: {} };
   const chats = p.chats.map(([title, turns], i) => ({ title, turns, sid: `s${i}`, lines: [], first: null, left: turns }));
   let promptIdx = 0, msg = 0;
   const all = []; for (const [day, n] of p.days) for (let k = 0; k < n; k++) all.push(day);
@@ -54,7 +54,10 @@ function build(p) {
     const words = [];
     if (promptIdx < p.please) words.push('please'); if (promptIdx < p.thanks) words.push('thanks');
     promptIdx++;
-    c.lines.push({ type: 'user', sessionId: c.sid, cwd: p.folder || 'C:/work/app', timestamp: t.toISOString(), origin: { kind: 'human' }, promptSource: 'sdk', message: { role: 'user', content: `do the thing ${i} ${words.join(' ')}` } });
+    const fw = p.fillerEvery && i % p.fillerEvery === 0 ? (i % (2 * p.fillerEvery) ? ' uh, ' : ' umm... ') : '';
+    if (fw) { const k = fw.includes('uh') ? 'uh' : 'um'; truth.fillers[k] = (truth.fillers[k] || 0) + 1; }
+    const decoy = p.fillerEvery && i % 7 === 0 ? ' catch (err) { throw err; } `err.message` "uh" key=6UM64 umbrella' : '';
+    c.lines.push({ type: 'user', sessionId: c.sid, cwd: p.folder || 'C:/work/app', timestamp: t.toISOString(), origin: { kind: 'human' }, promptSource: 'sdk', message: { role: 'user', content: `do the thing ${i} ${words.join(' ')}${fw}${decoy}` } });
     // one reply, logged as two lines (as Claude Code does): usage repeated, tool_use only on the second line
     const model = Object.entries(p.models)[i % Object.keys(p.models).length][0];
     const usage = { input_tokens: 10, output_tokens: 90, cache_creation_input_tokens: 0, cache_read_input_tokens: p.tokensPerReply - 100 };
@@ -105,6 +108,7 @@ for (const p of PEOPLE) {
   expect(p, 'models', Object.fromEntries(s.models.map(m => [m.id, m.replies])), truth.models);
   expect(p, 'interrupts / please / thanks', [s.interrupts, s.please, s.thanks], [truth.interrupts, truth.please, truth.thanks]);
   expect(p, 'latest night', s.latestNight, truth.latest);
+  expect(p, 'fillers', s.fillers.words, Object.fromEntries(Object.entries(truth.fillers).sort((x, y) => y[1] - x[1])));
   expect(p, 'chats', s.chats.map(c => [c.title, c.turns]).sort(), truth.chats.map(c => [c.title, c.turns]).sort());
   const d = JSON.parse(fs.readFileSync(out, 'utf8')); d.name = p.name; d.words = WORDS(p);
   fs.writeFileSync(out, JSON.stringify(d, null, 1));

@@ -38,6 +38,7 @@ You are writing the jokes for someone's year in Claude Code. The cards look like
 ## Persona (card 11)
 
 - `persona`: freeform, named from their rhythm (peak weekday, peak hour, longest chat, interrupts, late nights). Up to **3 lines of 10 characters**, e.g. `["Monday-", "Morning", "Shipper"]`, `["Midnight", "Refactor", "Gremlin"]`. No fixed list of types.
+- The card's code block already shows `fillers` (how often they typed "uh", "um", "er" or "hmm"); the persona or blurb can riff on it if it's telling.
 - `personaBlurb`: one personality-test-style line, at most **120 characters**. Cite at least two real stats and end on a short punchline.
 
 ## Examples (from a real year; match this voice, don't copy the lines)

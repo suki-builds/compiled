@@ -529,7 +529,14 @@
   "please": 5,
   "thanks": 0,
   "latestNight": "03:36",
-  "weightClass": "Baby Vibecoder"
+  "weightClass": "Baby Vibecoder",
+  "fillers": {
+   "total": 7,
+   "words": {
+    "uh": 6,
+    "hmm": 1
+   }
+  }
  },
  "words": {
   "persona": [
@@ -539,6 +546,18 @@
   ],
   "personaBlurb": "Peaks on Mondays, peaks at 11am. 22 interrupts, 5 pleases, 0 thank-yous. Ships anyway.",
   "cards": {
+   "10": {
+    "headline": "your weight class. 1.92B tokens, all in.",
+    "warning": "pros burn your whole year in under a week",
+    "comment": "98% was Claude re-reading chats"
+   },
+   "11": {
+    "headline": "your coding personality."
+   },
+   "12": {
+    "headline": "that was your year.",
+    "comment": "see you in 2027. Maybe in a fresh chat."
+   },
    "01": {
     "headline": "your year in Claude Code, compiled.",
     "comment": "765 prompts. One very patient model."
@@ -573,18 +592,6 @@
    },
    "09": {
     "headline": "days from init to HEAD."
-   },
-   "10": {
-    "headline": "your weight class. 1.92B tokens, all in.",
-    "warning": "pros burn your whole year in under a week",
-    "comment": "98% was Claude re-reading chats"
-   },
-   "11": {
-    "headline": "your coding personality."
-   },
-   "12": {
-    "headline": "that was your year.",
-    "comment": "see you in 2027. Maybe in a fresh chat."
    }
   }
  }

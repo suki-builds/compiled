@@ -374,6 +374,7 @@ There are two kinds of field. **`stats`** come only from the script; Claude neve
     "interrupts": 22,
     "please": 5,
     "thanks": 0,
+    "fillers": { "total": 7, "words": { "uh": 6, "hmm": 1 } },   // "uh", "um", "er", "hmm" in your own words (not code, quotes or pasted keys)
     "latestNight": "03:36",
     "weightClass": "Baby Vibecoder",
     "stickers": ["owl", "time-strip", "bash", "loading-ring", "file-stack", "pacifier", "esc", "thx"]

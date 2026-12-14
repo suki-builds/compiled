@@ -61,6 +61,12 @@ const seen = new Set(), seenTools = new Set(), workDays = new Set();
 const tokens = { input: 0, output: 0, cacheWrite: 0, cacheRead: 0 };
 const tools = new Map(), shell = new Map(), models = new Map();
 let replies = 0, interrupts = 0, please = 0, thanks = 0;
+const fillers = new Map();
+// "uh", "um", "er" and friends, said in your own words: not inside code, quotes, identifiers or pasted keys.
+// A filler stands alone: start of message or a space before it; a space, punctuation or "..." after it.
+const FILLER = /(?<=^|\s)(u+h+m*|u+m+|e+r+m+|e+r+|h+m+)(?=$|\s|[,!?…]|\.(?:\.|\s|$))/gi;
+const ownWords = t => t.replace(/```[\s\S]*?```/g, ' ').replace(/`[^`\n]*`/g, ' ').replace(/(["“‘'])[^"”’'\n]{0,40}?\1/g, ' ');
+const fillerKey = w => { w = w.toLowerCase(); return /^u+h+$/.test(w) ? 'uh' : /^u+h+m+$|^u+m+$/.test(w) ? 'um' : /^e+r+m+$/.test(w) ? 'erm' : /^e+r+$/.test(w) ? 'er' : 'hmm'; };
 const files = walk(path.join(CLAUDE_DIR, 'projects'), p => p.endsWith('.jsonl'));
 
 const textOf = c => typeof c === 'string' ? c : Array.isArray(c) ? c.filter(x => x.type === 'text').map(x => x.text).join(' ') : '';
@@ -112,6 +118,7 @@ for (const f of files) {
       tPrompts.push(ts);
       if (/\b(please|pls|plz)\b/i.test(t)) please++;
       if (/\b(thanks|thank you|thank u|thx|ty|cheers|ta)\b/i.test(t)) thanks++;
+      for (const m of ownWords(t).matchAll(FILLER)) { const k = fillerKey(m[1]); fillers.set(k, (fillers.get(k) || 0) + 1); }
       if (s) { s.prompts++; if (!s.first || ts < s.first) s.first = ts; }
     }
   }
@@ -209,6 +216,7 @@ const out = {
     models: sortDesc(models).map(([id, replies]) => ({ id, replies })),
     chats: [...chats.values()].filter(c => c.turns > 0).sort((a, b) => a.created.localeCompare(b.created)),
     interrupts, please, thanks, latestNight, weightClass,
+    fillers: { total: [...fillers.values()].reduce((a, b) => a + b, 0), words: Object.fromEntries(sortDesc(fillers)) },
   },
   words: { persona: [], personaBlurb: '', cards: {} },
 };
@@ -237,7 +245,7 @@ console.log(`Wrote ${OUT}. Facts for the words (every number below is real; use 
 - models: ${out.stats.models.length} · top: ${out.stats.models.slice(0, 3).map(m => `${m.id} ${m.replies}`).join(', ')}
 - chats: ${out.stats.chats.length} · longest: "${longest?.title}" (${longest?.turns} turns, ${longest?.project})
 - tokens: ${fmtB(total)} total · ${Math.round(tokens.cacheRead / (total || 1) * 100)}% cache re-reads · weight class: ${weightClass}
-- interrupts: ${interrupts} · please: ${please} · thank-yous: ${thanks}
+- interrupts: ${interrupts} · please: ${please} · thank-yous: ${thanks} · fillers (uh/um/er/hmm): ${out.stats.fillers.total}${out.stats.fillers.total ? ' (' + Object.entries(out.stats.fillers.words).map(([w, n]) => `${w} ${n}`).join(', ') + ')' : ''}
 Chat titles that will appear on cards (08: longest chats; 09: your year as a git log). Ask before sharing:
 ${shownTitles().map(t => '  - ' + t).join('\n') || '  (none)'}
 Sources: ${files.length} transcripts, ${desktopLogDirs.length} desktop log folders, ${chats.size} sessions. All totals are minimums (old transcripts auto-delete).`);
