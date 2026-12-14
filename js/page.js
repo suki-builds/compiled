@@ -87,7 +87,7 @@ $('saveall').onclick=()=>busy($('saveall'),'Saving…',async(set)=>{ const files
 const SHARE_TEXT='My year in Claude Code, compiled. Make yours: sukipark.com/compiled';
 const POSTS={X:'https://x.com/intent/post?text=',LinkedIn:'https://www.linkedin.com/feed/?shareActive=true&text=',Bluesky:'https://bsky.app/intent/compose?text=',Threads:'https://www.threads.net/intent/post?text='};
 $('sharemenu').innerHTML=`<button id="sh-native" hidden>Share this card…</button><button id="sh-copy">Copy image</button>`
-  +Object.entries(POSTS).map(([n,u])=>`<a class="btn" href="${u+encodeURIComponent(SHARE_TEXT)}" target="_blank" rel="noopener noreferrer">Post on ${n} ↗</a>`).join('')
+  +Object.entries(POSTS).map(([n,u])=>`<a class="btn" href="${u+encodeURIComponent(SHARE_TEXT)+(n==='X'?'&via=Sukicurates':'')}" target="_blank" rel="noopener noreferrer">Post on ${n} ↗</a>`).join('')   // X adds "via @Sukicurates"
   +`<p class="sh-note">Copy the image, then paste it into your post. Nothing is shared until you post it.</p>`;
 const menu=$('sharemenu'), toggle=open=>{ menu.hidden=!open; $('share').setAttribute('aria-expanded',open); };
 $('share').onclick=e=>{ e.stopPropagation(); toggle(menu.hidden); };
